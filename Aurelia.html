@@ -1,0 +1,4181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurelia Resort & Spa | Luxury 5-Star Hotel & Retreat</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Immerse yourself in unparalleled luxury at Aurelia Resort & Spa. Experience fine dining, private beachfront villas, Michelin-starred cuisine, and world-class spa treatment. Book your elite escape.">
+    <meta name="keywords" content="luxury hotel, 5 star resort, Aurelia palace, presidential suite, infinity pool, luxury retreat, beach villa">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Aurelia Resort & Spa | Luxury 5-Star Hotel">
+    <meta property="og:description" content="Experience high-end hospitality and premium sanctuaries on the beachfront. Book your bespoke luxury experience.">
+    <meta property="og:image" content="assets/hero-bg.jpg">
+    <meta property="og:url" content="https://aureliaresort.com">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Aurelia Resort & Spa | Luxury 5-Star Hotel">
+    <meta name="twitter:description" content="Bespoke luxury, breathtaking views, and elite guest privileges.">
+    <meta name="twitter:image" content="assets/hero-bg.jpg">
+    
+    <!-- Favicon Placeholder -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Premium Luxury Styling System -->
+    <style>
+        /* Design Tokens & Theme Colors */
+        :root {
+            --bg-dark: #0F172A;
+            --bg-card: rgba(15, 23, 42, 0.6);
+            --gold: #D4AF37;
+            --gold-light: #F3E5AB;
+            --gold-dark: #AA7C11;
+            --text-light: #F8FAFC;
+            --text-muted: #94A3B8;
+            --border-glass: rgba(212, 175, 55, 0.15);
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-elastic: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Reset & Global Elements */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            overflow-x: hidden;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            overflow-x: hidden;
+            width: 100%;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* 3D Scrollbar Animation */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--gold-dark), var(--gold), var(--gold-light));
+            border-radius: 5px;
+            border: 2px solid var(--bg-dark);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--gold), var(--gold-light), var(--gold));
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--text-light);
+            line-height: 1.2;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Custom Interactive Elements */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+            z-index: 9999;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Cursor Glow Effect (Desktop Only) */
+        .cursor-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            display: none;
+        }
+
+        .cursor-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background-color: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px var(--gold);
+            display: none;
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        .cursor-hover {
+            width: 30px;
+            height: 30px;
+            background-color: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Button Ripple Effect */
+        .btn-ripple {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--bg-dark);
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            z-index: 1;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-ripple::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--text-light) 0%, var(--gold-light) 100%);
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-ripple:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+            color: var(--bg-dark);
+        }
+
+        .btn-ripple:hover::before {
+            opacity: 1;
+        }
+
+        .btn-ripple .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Secondary Elegant Button */
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem 1.8rem;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            background: transparent;
+            border: 1px solid var(--gold);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+        }
+
+        /* 3D Rotate reveal classes on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px) rotateX(10deg);
+            transform-style: preserve-3d;
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.in-view {
+            opacity: 1;
+            transform: translateY(0) rotateX(0deg);
+        }
+
+        /* Sticky Glassmorphism Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 2rem;
+            transition: var(--transition-smooth);
+        }
+
+        header.scrolled {
+            padding: 1rem 2rem;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border-glass);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 2.2rem;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            position: relative;
+            padding: 0.3rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 1.5px;
+            background-color: var(--gold);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-light);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 18px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 100%;
+            height: 2px;
+            background-color: var(--text-light);
+            transition: var(--transition-smooth);
+            transform-origin: left center;
+        }
+
+        /* Hero Section & Parallax */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .hero-bg-wrapper {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            z-index: 1;
+            pointer-events: none;
+            will-change: transform;
+            transform-style: preserve-3d;
+        }
+
+        .hero-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.4) contrast(1.05);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(15, 23, 42, 0.4) 0%, rgba(15, 23, 42, 0.85) 90%);
+            z-index: 2;
+        }
+
+        #particles-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 4;
+            max-width: 1200px;
+            width: 100%;
+            padding: 0 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform: translateZ(50px);
+        }
+
+        .hero-preheading {
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .hero-heading {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(35px);
+            animation: slideFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+        }
+
+        .hero-desc {
+            font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+            font-weight: 300;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 3.5rem;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+        }
+
+        @keyframes slideFadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Booking Form (Glassmorphism) */
+        .booking-form-wrapper {
+            position: absolute;
+            bottom: -5%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateZ(80px);
+            width: calc(100% - 4rem);
+            max-width: 1100px;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 2.2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            animation: bookingReveal 1s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+            transition: var(--transition-smooth);
+            will-change: transform;
+        }
+
+        @keyframes bookingReveal {
+            to {
+                opacity: 1;
+                bottom: 8%;
+            }
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr) auto;
+            gap: 1.5rem;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold-light);
+        }
+
+        .form-input-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-input-container svg {
+            position: absolute;
+            left: 1rem;
+            width: 18px;
+            height: 18px;
+            color: var(--gold);
+            pointer-events: none;
+        }
+
+        .booking-form input,
+        .booking-form select {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            padding: 0.9rem 1rem 0.9rem 2.8rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            outline: none;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .booking-form input:focus,
+        .booking-form select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+            background: rgba(15, 23, 42, 0.7);
+        }
+
+        .booking-form select option {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 0.5rem;
+        }
+
+        .booking-form-wrapper:hover {
+            box-shadow: 0 25px 60px rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.35);
+        }
+
+        /* Section Global Settings */
+        section {
+            padding: 8rem 2rem;
+            max-width: 1440px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem auto;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .section-pre {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+
+        .section-line {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 1.5rem auto;
+        }
+
+        .section-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Featured Rooms Section */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .room-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.1s ease-out, border-color 0.4s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            display: flex;
+            flex-direction: column;
+            will-change: transform;
+        }
+
+        .room-card:hover {
+            border-color: rgba(212, 175, 55, 0.45);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .room-img-container {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            transform: translateZ(20px);
+        }
+
+        .room-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .room-card:hover .room-img {
+            transform: scale(1.1);
+        }
+
+        .room-tag {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.2rem;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            letter-spacing: 0.05em;
+            backdrop-filter: blur(5px);
+        }
+
+        .room-body {
+            padding: 2.2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            transform: translateZ(30px);
+        }
+
+        .room-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .room-price-wrapper {
+            margin-bottom: 1.5rem;
+        }
+
+        .room-price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold);
+            font-family: var(--font-serif);
+        }
+
+        .room-price-unit {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            font-weight: 400;
+        }
+
+        .room-specs {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.8rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .room-spec-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .room-spec-item svg {
+            width: 16px;
+            height: 16px;
+            color: var(--gold);
+        }
+
+        .room-features {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 2.2rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .room-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .room-features svg {
+            width: 14px;
+            height: 14px;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .room-btn {
+            width: 100%;
+            margin-top: auto;
+        }
+
+        /* Amenities Section */
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .amenity-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            padding: 3rem 2.2rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .amenity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.03) 0%, transparent 100%);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .amenity-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .amenity-card:hover::before {
+            opacity: 1;
+        }
+
+        .amenity-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem auto;
+            color: var(--gold);
+            transition: var(--transition-smooth);
+        }
+
+        .amenity-card:hover .amenity-icon-wrapper {
+            background: var(--gold);
+            color: var(--bg-dark);
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+        }
+
+        .amenity-icon-wrapper svg {
+            width: 36px;
+            height: 36px;
+        }
+
+        .amenity-name {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .amenity-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 250px;
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+            cursor: pointer;
+        }
+
+        /* Masonry-like Spans */
+        .gallery-item.col-2 {
+            grid-column: span 2;
+        }
+
+        .gallery-item.row-2 {
+            grid-row: span 2;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 40%, rgba(15, 23, 42, 0.9) 100%);
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.4rem;
+            transform: translateY(20px);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-info p {
+            font-size: 0.8rem;
+            color: var(--gold-light);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transform: translateY(20px);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+        }
+
+        .gallery-item:hover .gallery-info h4,
+        .gallery-item:hover .gallery-info p {
+            transform: translateY(0);
+        }
+
+        /* Lightbox Layout */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+
+        .lightbox-close:hover {
+            color: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        .lightbox-close svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .lightbox-content-wrapper {
+            position: relative;
+            max-width: 90%;
+            max-height: 80%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 75vh;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .lightbox.active .lightbox-img {
+            transform: scale(1);
+        }
+
+        .lightbox-caption {
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            font-family: var(--font-serif);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            z-index: 10001;
+        }
+
+        .lightbox-nav:hover {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .lightbox-nav.prev {
+            left: 2rem;
+        }
+
+        .lightbox-nav.next {
+            right: 2rem;
+        }
+
+        .lightbox-nav svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Why Choose Us Split layout */
+        .why-us {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .why-us-image-side {
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .why-us-frame {
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 1rem;
+            background: rgba(15, 23, 42, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: var(--transition-smooth);
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .why-us-img {
+            border-radius: 12px;
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+        }
+
+        .why-us-badge {
+            position: absolute;
+            bottom: -2rem;
+            right: -2rem;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+            color: var(--bg-dark);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.25);
+            font-family: var(--font-serif);
+            transform: translateZ(40px);
+        }
+
+        .why-us-badge .number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 0.2rem;
+        }
+
+        .why-us-badge .label {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .why-us-content-side {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .why-us-title {
+            font-size: clamp(2rem, 3vw, 2.8rem);
+        }
+
+        .why-us-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .why-us-points {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin: 1rem 0 2rem 0;
+        }
+
+        .why-us-points li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .why-us-points li svg {
+            width: 20px;
+            height: 20px;
+            color: var(--gold);
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+        }
+
+        .why-us-points h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: var(--text-light);
+        }
+
+        .why-us-points p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Animated Counters Grid */
+        .counters-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 3rem;
+            margin-top: 1rem;
+        }
+
+        .counter-item {
+            text-align: left;
+        }
+
+        .counter-num-wrapper {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 700;
+            color: var(--gold);
+            font-family: var(--font-serif);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .counter-item p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+        }
+
+        /* Testimonials Slider (Glass Cards) */
+        .testimonials {
+            overflow: hidden;
+        }
+
+        .testimonial-carousel-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            padding: 0 3rem;
+        }
+
+        .testimonial-track-container {
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 3.5rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            position: relative;
+            max-width: 800px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 2rem;
+            left: 3rem;
+            color: rgba(212, 175, 55, 0.08);
+            width: 80px;
+            height: 80px;
+            pointer-events: none;
+        }
+
+        .guest-avatar-wrapper {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem auto;
+            border: 2px solid var(--gold);
+            padding: 4px;
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        .guest-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .stars-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .stars-container svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .guest-quote {
+            font-family: var(--font-serif);
+            font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+            line-height: 1.6;
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .guest-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.2rem;
+        }
+
+        .guest-title {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Carousel Navigation */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--gold-light);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            z-index: 5;
+        }
+
+        .carousel-btn:hover {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            border-color: var(--gold);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .carousel-btn.prev {
+            left: 0;
+        }
+
+        .carousel-btn.next {
+            right: 0;
+        }
+
+        .carousel-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .carousel-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 2.5rem;
+        }
+
+        .carousel-dot-btn {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.15);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .carousel-dot-btn.active {
+            background-color: var(--gold);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* Footer Layout */
+        footer {
+            background-color: #080D1A;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 6rem 2rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1440px;
+            margin: 0 auto 4rem auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 2fr;
+            gap: 4rem;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: var(--font-serif);
+            color: var(--text-light);
+        }
+
+        .footer-logo span {
+            color: var(--gold);
+        }
+
+        .footer-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .footer-title {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-light);
+            padding-left: 5px;
+        }
+
+        .footer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .footer-info-item svg {
+            width: 18px;
+            height: 18px;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .newsletter-input-container {
+            display: flex;
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 30px;
+            padding: 4px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .newsletter-input-container:focus-within {
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .newsletter-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-light);
+            padding: 0.6rem 1.2rem;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+        }
+
+        .newsletter-btn {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            flex-shrink: 0;
+        }
+
+        .newsletter-btn:hover {
+            background-color: var(--gold-light);
+            transform: scale(1.05);
+        }
+
+        .newsletter-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .newsletter-success {
+            font-size: 0.8rem;
+            color: #10B981;
+            display: none;
+        }
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+        }
+
+        .social-link:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .social-link svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .footer-bottom {
+            max-width: 1440px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--text-light);
+        }
+
+        /* Mobile Responsive Breakpoints */
+        @media (max-width: 1280px) {
+            section {
+                padding: 6rem 2rem;
+            }
+            .why-us {
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                gap: 1.5rem;
+            }
+            .booking-form {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .booking-form button {
+                grid-column: span 2;
+            }
+            .rooms-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+            .amenities-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .why-us {
+                grid-template-columns: 1fr;
+            }
+            .why-us-image-side {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1.2rem 1.5rem;
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 300px;
+                height: 100vh;
+                background: rgba(8, 13, 26, 0.98);
+                backdrop-filter: blur(25px);
+                border-left: 1px solid var(--border-glass);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2.5rem;
+                z-index: 1000;
+                transition: var(--transition-smooth);
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .nav-links.active ~ .hamburger span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 6px);
+            }
+            .nav-links.active ~ .hamburger span:nth-child(2) {
+                opacity: 0;
+            }
+            .nav-links.active ~ .hamburger span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -6px);
+            }
+            .hero-content {
+                margin-top: 2rem;
+            }
+            .booking-form-wrapper {
+                position: relative;
+                bottom: 0 !important;
+                left: 0;
+                transform: none !important;
+                width: 100%;
+                margin: 3rem auto 0 auto;
+            }
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+            .amenities-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 200px;
+            }
+            .gallery-item.col-2 {
+                grid-column: span 1;
+            }
+            .counters-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2.5rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .booking-form {
+                grid-template-columns: 1fr;
+            }
+            .booking-form button {
+                grid-column: span 1;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-auto-rows: 240px;
+            }
+            .gallery-item.row-2 {
+                grid-row: span 1;
+            }
+            .why-us-img {
+                height: 350px;
+            }
+            .why-us-badge {
+                padding: 1.2rem;
+                bottom: -1rem;
+                right: -1rem;
+            }
+            .why-us-badge .number {
+                font-size: 2rem;
+            }
+            .testimonial-card {
+                padding: 2rem 1.5rem;
+            }
+            .testimonial-carousel-wrapper {
+                padding: 0 1rem;
+            }
+            .carousel-btn {
+                display: none;
+            }
+        }
+
+        /* Section Background Videos (3D Animator layout) */
+        section {
+            position: relative;
+            z-index: 1;
+        }
+        .section-bg-video-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .section-bg-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.08; /* Subtle atmosphere background */
+            filter: brightness(0.25) contrast(1.1) saturate(0.8);
+            will-change: transform;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        /* Custom 3D Scrollbar Indicator */
+        .custom-scrollbar-container {
+            position: fixed;
+            right: 12px;
+            top: 15%;
+            height: 70%;
+            width: 8px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+        @media (min-width: 1025px) {
+            .custom-scrollbar-container {
+                opacity: 1;
+                pointer-events: all;
+            }
+            /* Hide native thumb on desktop */
+            ::-webkit-scrollbar-thumb {
+                background: transparent;
+                border: none;
+            }
+            ::-webkit-scrollbar-thumb:hover {
+                background: transparent;
+            }
+        }
+        .custom-scrollbar-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            border-radius: 4px;
+            backdrop-filter: blur(5px);
+        }
+        .custom-scrollbar-thumb {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(180deg, var(--gold-light), var(--gold), var(--gold-dark));
+            border-radius: 4px;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+            cursor: pointer;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+        .custom-scrollbar-thumb:hover, .custom-scrollbar-thumb.active {
+            background: linear-gradient(180deg, #fff, var(--gold-light), var(--gold));
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.9);
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ====================================
+           BOOKING & PAYMENT MODAL STYLES
+        ==================================== */
+        .booking-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(7, 10, 20, 0.93);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            align-items: flex-start;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 24px 16px;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .booking-modal-overlay.active { display: flex; opacity: 1; }
+        .booking-modal {
+            background: linear-gradient(145deg, #0D1526, #111d35);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 1080px;
+            display: grid;
+            grid-template-columns: 1fr 430px;
+            position: relative;
+            margin: auto;
+            box-shadow: 0 50px 120px rgba(0,0,0,0.8), 0 0 0 1px rgba(212,175,55,0.07);
+            transform: translateY(40px);
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+        .booking-modal-overlay.active .booking-modal { transform: translateY(0); }
+        .bm-close-btn {
+            position: absolute; top: 18px; right: 22px; z-index: 20;
+            width: 38px; height: 38px; border-radius: 50%;
+            border: 1px solid rgba(212,175,55,0.3);
+            background: rgba(212,175,55,0.1);
+            color: #D4AF37; font-size: 20px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s; line-height: 1;
+        }
+        .bm-close-btn:hover { background: rgba(212,175,55,0.22); transform: rotate(90deg); }
+        /* LEFT PANEL */
+        .bm-left { padding: 44px 38px; border-right: 1px solid rgba(212,175,55,0.12); overflow-y: auto; }
+        .bm-room-tabs { display: flex; gap: 10px; margin-bottom: 26px; flex-wrap: wrap; }
+        .bm-tab-btn {
+            padding: 8px 18px; border-radius: 30px;
+            border: 1px solid rgba(212,175,55,0.3);
+            background: transparent; color: #94a3b8;
+            font-size: 0.76rem; font-family: 'Montserrat',sans-serif;
+            font-weight: 600; letter-spacing: 0.05em; cursor: pointer; transition: all 0.25s;
+        }
+        .bm-tab-btn.active, .bm-tab-btn:hover { background: #D4AF37; border-color: #D4AF37; color: #0F172A; }
+        .bm-room-img { width: 100%; height: 215px; object-fit: cover; border-radius: 14px; margin-bottom: 22px; }
+        .bm-room-title { font-family: 'Playfair Display',serif; font-size: 1.65rem; color: #F3E5AB; margin-bottom: 6px; }
+        .bm-room-specs { color: #64748b; font-size: 0.83rem; margin-bottom: 14px; letter-spacing: 0.04em; }
+        .bm-room-desc { color: #94a3b8; font-size: 0.88rem; line-height: 1.75; margin-bottom: 22px; }
+        .bm-inclusions-title { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: #D4AF37; margin-bottom: 14px; }
+        .bm-inclusions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+        .bm-inclusion-item { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: #c4cfdf; }
+        .bm-inclusion-item svg { width: 14px; height: 14px; color: #D4AF37; flex-shrink: 0; }
+        /* RIGHT PANEL */
+        .bm-right { padding: 44px 32px; background: rgba(8,13,25,0.6); display: flex; flex-direction: column; }
+        .bm-form-title { font-family: 'Playfair Display',serif; font-size: 1.35rem; color: #F3E5AB; margin-bottom: 4px; }
+        .bm-form-subtitle { color: #64748b; font-size: 0.78rem; margin-bottom: 22px; letter-spacing: 0.04em; }
+        .bm-field { margin-bottom: 13px; }
+        .bm-field label { display: block; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b; margin-bottom: 5px; }
+        .bm-field input, .bm-field select {
+            width: 100%; padding: 11px 14px;
+            background: rgba(212,175,55,0.06); border: 1px solid rgba(212,175,55,0.18);
+            border-radius: 10px; color: #e2e8f0; font-size: 0.87rem;
+            font-family: 'Montserrat',sans-serif; outline: none; transition: border-color 0.2s; box-sizing: border-box;
+        }
+        .bm-field input:focus, .bm-field select:focus { border-color: #D4AF37; background: rgba(212,175,55,0.1); }
+        .bm-field select option { background: #0F172A; }
+        .bm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        /* Receipt */
+        .bm-receipt {
+            background: rgba(212,175,55,0.06); border: 1px solid rgba(212,175,55,0.18);
+            border-radius: 12px; padding: 16px; margin: 14px 0;
+        }
+        .bm-receipt-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #64748b; margin-bottom: 7px; }
+        .bm-receipt-row .val { color: #e2e8f0; font-weight: 600; }
+        .bm-receipt-row.total { border-top: 1px solid rgba(212,175,55,0.18); padding-top: 10px; margin-top: 4px; color: #F3E5AB; font-size: 0.95rem; font-weight: 700; }
+        .bm-receipt-row.total .val { color: #D4AF37; font-size: 1.1rem; }
+        /* Pay Button */
+        .bm-pay-btn {
+            width: 100%; padding: 15px;
+            background: linear-gradient(135deg, #D4AF37, #AA7C11);
+            border: none; border-radius: 12px; color: #0F172A;
+            font-family: 'Montserrat',sans-serif; font-size: 0.88rem; font-weight: 700;
+            letter-spacing: 0.06em; cursor: pointer; transition: all 0.3s; margin-top: 4px;
+        }
+        .bm-pay-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(212,175,55,0.4); }
+        .bm-pay-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+        .bm-pay-methods { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+        .bm-pay-badge { padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); font-size: 0.66rem; color: #94a3b8; font-weight: 600; letter-spacing: 0.04em; }
+        /* Success overlay */
+        .bm-success-overlay {
+            display: none; position: absolute; inset: 0;
+            background: rgba(9, 14, 26, 0.97); z-index: 50;
+            flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 40px; border-radius: 24px;
+            opacity: 0; transition: opacity 0.4s;
+        }
+        .bm-success-overlay.visible { display: flex; }
+        .bm-success-icon { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #D4AF37, #AA7C11); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin-bottom: 24px; animation: successPop 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) both; }
+        @keyframes successPop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .bm-success-title { font-family: 'Playfair Display',serif; font-size: 1.75rem; color: #F3E5AB; margin-bottom: 12px; }
+        .bm-success-desc { color: #94a3b8; font-size: 0.9rem; line-height: 1.75; margin-bottom: 26px; }
+        .bm-whatsapp-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; background: #25D366; border: none; border-radius: 12px; color: #fff; font-family: 'Montserrat',sans-serif; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+        .bm-whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.35); }
+        .bm-close-success { background: transparent; border: 1px solid rgba(212,175,55,0.3); border-radius: 10px; color: #94a3b8; font-size: 0.8rem; padding: 10px 24px; cursor: pointer; margin-top: 12px; font-family: 'Montserrat',sans-serif; transition: all 0.2s; }
+        .bm-close-success:hover { border-color: #D4AF37; color: #D4AF37; }
+        @media (max-width: 860px) {
+            .booking-modal { grid-template-columns: 1fr; }
+            .bm-left { border-right: none; border-bottom: 1px solid rgba(212,175,55,0.12); }
+            .bm-room-img { height: 160px; }
+        }
+        @media (max-width: 500px) { .bm-inclusions-grid { grid-template-columns: 1fr; } .bm-row { grid-template-columns: 1fr; } }
+
+        /* ================================================
+           CUSTOM PAYMENT GATEWAY (Razorpay-style UI)
+        ================================================ */
+        .pg-overlay {
+            display: none; position: fixed; inset: 0; z-index: 99999;
+            background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
+            align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .pg-overlay.active { display: flex; opacity: 1; }
+        .pg-box {
+            width: 100%; max-width: 860px; height: auto; max-height: 92vh;
+            display: grid; grid-template-columns: 280px 1fr;
+            background: #fff; border-radius: 16px; overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+            transform: scale(0.94); transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+        }
+        .pg-overlay.active .pg-box { transform: scale(1); }
+        /* LEFT: Order Summary */
+        .pg-left {
+            background: #1a2035; color: #fff; padding: 28px 24px;
+            display: flex; flex-direction: column; gap: 0; overflow-y: auto;
+        }
+        .pg-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+        .pg-brand-icon { font-size: 1.6rem; }
+        .pg-brand-name { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.03em; }
+        .pg-amount-label { font-size: 0.72rem; color: #94a3b8; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+        .pg-amount { font-size: 2rem; font-weight: 800; color: #f1f5f9; margin-bottom: 24px; }
+        .pg-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 16px 0; }
+        .pg-detail { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 9px; }
+        .pg-detail .lbl { color: #64748b; }
+        .pg-detail .val { color: #e2e8f0; font-weight: 600; }
+        .pg-secure { display: flex; align-items: center; gap: 7px; font-size: 0.72rem; color: #64748b; margin-top: auto; padding-top: 24px; }
+        .pg-secure svg { color: #10b981; width: 14px; height: 14px; }
+        .pg-rzp-badge { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 0.7rem; color: #475569; }
+        .pg-rzp-badge span { color: #2563eb; font-weight: 700; font-size: 0.85rem; }
+        /* RIGHT: Payment Methods */
+        .pg-right {
+            background: #ffffff; display: flex; flex-direction: column;
+            overflow: hidden; position: relative;
+        }
+        .pg-right-header {
+            padding: 18px 24px 0; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .pg-right-title { font-size: 0.88rem; font-weight: 700; color: #1e293b; }
+        .pg-close-btn {
+            width: 30px; height: 30px; border-radius: 50%; border: none;
+            background: #f1f5f9; cursor: pointer; font-size: 16px; color: #64748b;
+            display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+        }
+        .pg-close-btn:hover { background: #e2e8f0; color: #1e293b; }
+        /* Method Tabs */
+        .pg-methods { display: flex; flex-direction: column; overflow-y: auto; height: 100%; }
+        .pg-method-tab {
+            display: flex; align-items: center; gap: 12px; padding: 14px 24px;
+            border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: all 0.18s;
+            background: #fff; position: relative;
+        }
+        .pg-method-tab:hover { background: #f8fafc; }
+        .pg-method-tab.active { background: #eff6ff; border-right: 3px solid #2563eb; }
+        .pg-method-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; background: #f8fafc; flex-shrink: 0; }
+        .pg-method-label { font-size: 0.83rem; font-weight: 600; color: #1e293b; }
+        .pg-method-sub { font-size: 0.72rem; color: #94a3b8; margin-top: 2px; }
+        .pg-method-arrow { margin-left: auto; color: #94a3b8; font-size: 0.9rem; }
+        /* Panel */
+        .pg-panel { display: none; padding: 20px 24px; overflow-y: auto; flex: 1; }
+        .pg-panel.active { display: block; }
+        /* UPI */
+        .pg-upi-qr { text-align: center; }
+        .pg-qr-img { width: 160px; height: 160px; border: 2px solid #e2e8f0; border-radius: 12px; margin: 0 auto 14px; display: block; }
+        .pg-qr-hint { font-size: 0.78rem; color: #64748b; margin-bottom: 18px; }
+        .pg-or { display: flex; align-items: center; gap: 10px; margin: 16px 0; }
+        .pg-or::before, .pg-or::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
+        .pg-or span { font-size: 0.72rem; color: #94a3b8; letter-spacing: 0.06em; }
+        .pg-input { width: 100%; padding: 11px 14px; border: 1.5px solid #e2e8f0; border-radius: 9px; font-size: 0.88rem; outline: none; transition: border-color 0.2s; box-sizing: border-box; color: #1e293b; }
+        .pg-input:focus { border-color: #2563eb; }
+        .pg-upi-apps { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+        .pg-app-btn {
+            display: flex; flex-direction: column; align-items: center; gap: 5px;
+            padding: 10px 14px; border: 1.5px solid #e2e8f0; border-radius: 10px;
+            cursor: pointer; transition: all 0.18s; background: #fff; font-size: 1.6rem;
+        }
+        .pg-app-btn:hover { border-color: #2563eb; background: #eff6ff; }
+        .pg-app-btn span { font-size: 0.68rem; color: #475569; font-weight: 600; }
+        /* Cards */
+        .pg-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .pg-field-label { font-size: 0.7rem; color: #64748b; margin-bottom: 5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+        .pg-card-logos { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .pg-card-logo { padding: 4px 10px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.72rem; font-weight: 700; color: #1e293b; }
+        /* Wallets */
+        .pg-wallet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .pg-wallet-btn {
+            display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+            border: 1.5px solid #e2e8f0; border-radius: 10px; cursor: pointer;
+            transition: all 0.18s; background: #fff;
+        }
+        .pg-wallet-btn:hover { border-color: #2563eb; background: #eff6ff; transform: translateY(-1px); }
+        .pg-wallet-icon { font-size: 1.5rem; }
+        .pg-wallet-name { font-size: 0.8rem; font-weight: 600; color: #1e293b; }
+        .pg-wallet-sub { font-size: 0.68rem; color: #94a3b8; }
+        /* Net Banking */
+        .pg-bank-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+        .pg-bank-btn {
+            display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+            border: 1.5px solid #e2e8f0; border-radius: 8px; cursor: pointer;
+            transition: all 0.18s; background: #fff; font-size: 0.78rem; font-weight: 600; color: #1e293b;
+        }
+        .pg-bank-btn:hover { border-color: #2563eb; background: #eff6ff; }
+        .pg-bank-btn.selected { border-color: #2563eb; background: #eff6ff; }
+        .pg-bank-icon { font-size: 1.2rem; }
+        /* EMI */
+        .pg-emi-grid { display: grid; gap: 8px; }
+        .pg-emi-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 14px; border: 1.5px solid #e2e8f0; border-radius: 10px;
+            cursor: pointer; transition: all 0.18s;
+        }
+        .pg-emi-row:hover { border-color: #2563eb; background: #eff6ff; }
+        .pg-emi-months { font-size: 0.85rem; font-weight: 700; color: #1e293b; }
+        .pg-emi-bank { font-size: 0.72rem; color: #64748b; }
+        .pg-emi-amount { font-size: 0.88rem; font-weight: 700; color: #2563eb; }
+        .pg-emi-rate { font-size: 0.68rem; color: #94a3b8; text-align: right; }
+        /* Pay Button */
+        .pg-pay-action {
+            padding: 16px 24px; border-top: 1px solid #f1f5f9; background: #fff;
+        }
+        .pg-pay-action-btn {
+            width: 100%; padding: 14px; background: #2563eb; border: none; border-radius: 10px;
+            color: #fff; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+            transition: all 0.2s; letter-spacing: 0.04em;
+        }
+        .pg-pay-action-btn:hover { background: #1d4ed8; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,99,235,0.35); }
+        .pg-pay-action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        /* Processing Screen */
+        .pg-processing {
+            display: none; position: absolute; inset: 0; background: #fff;
+            flex-direction: column; align-items: center; justify-content: center;
+            z-index: 10; text-align: center; padding: 40px;
+        }
+        .pg-processing.active { display: flex; }
+        .pg-spinner {
+            width: 56px; height: 56px; border: 4px solid #e2e8f0;
+            border-top-color: #2563eb; border-radius: 50%;
+            animation: pgSpin 0.8s linear infinite; margin-bottom: 20px;
+        }
+        @keyframes pgSpin { to { transform: rotate(360deg); } }
+        .pg-processing-title { font-size: 1.1rem; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
+        .pg-processing-sub { font-size: 0.82rem; color: #64748b; }
+        /* Success Screen inside PG */
+        .pg-success {
+            display: none; position: absolute; inset: 0; background: #fff;
+            flex-direction: column; align-items: center; justify-content: center;
+            z-index: 10; text-align: center; padding: 40px;
+        }
+        .pg-success.active { display: flex; }
+        .pg-success-circle {
+            width: 72px; height: 72px; border-radius: 50%; background: #10b981;
+            display: flex; align-items: center; justify-content: center; font-size: 2rem;
+            margin-bottom: 18px; animation: successPop 0.5s cubic-bezier(0.175,0.885,0.32,1.275) both;
+        }
+        .pg-success-title { font-size: 1.3rem; font-weight: 800; color: #065f46; margin-bottom: 8px; }
+        .pg-success-txn { font-size: 0.78rem; color: #64748b; margin-bottom: 6px; }
+        .pg-success-txn code { color: #2563eb; font-weight: 700; }
+        .pg-success-amount { font-size: 1.6rem; font-weight: 800; color: #1e293b; margin-bottom: 24px; }
+        .pg-wa-btn {
+            display: flex; align-items: center; gap: 8px; padding: 12px 24px;
+            background: #25D366; border: none; border-radius: 10px; color: #fff;
+            font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.2s; margin-bottom: 10px;
+        }
+        .pg-wa-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(37,211,102,0.35); }
+        .pg-done-btn {
+            background: #f1f5f9; border: none; border-radius: 10px; color: #475569;
+            font-size: 0.82rem; padding: 10px 24px; cursor: pointer; transition: all 0.2s;
+        }
+        .pg-done-btn:hover { background: #e2e8f0; }
+        @media (max-width: 680px) {
+            .pg-box { grid-template-columns: 1fr; max-height: 100vh; border-radius: 0; }
+            .pg-left { padding: 16px 20px; flex-direction: row; flex-wrap: wrap; gap: 8px; align-items: center; }
+            .pg-left .pg-brand { margin-bottom: 0; }
+            .pg-left .pg-amount { font-size: 1.3rem; margin-bottom: 0; }
+            .pg-left .pg-divider, .pg-left .pg-detail, .pg-left .pg-secure { display: none; }
+            .pg-left .pg-rzp-badge { margin-top: 0; margin-left: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Custom 3D Scrollbar Container -->
+    <div class="custom-scrollbar-container">
+        <div class="custom-scrollbar-track">
+            <div class="custom-scrollbar-thumb" id="customScrollThumb"></div>
+        </div>
+    </div>
+
+    <!-- Mouse Trail Glow Elements -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- Navigation Header -->
+    <header id="mainHeader">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span>👑</span>AURELIA
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#rooms">Rooms</a></li>
+                <li><a href="#amenities">Amenities</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button onclick="openBookingModal('presidential')" class="btn-ripple" style="padding: 0.6rem 1.4rem; font-size: 0.75rem; cursor:pointer;">Book Now</button>
+                <button class="hamburger" id="hamburgerMenu" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section id="home" class="hero" style="padding:0; max-width:100%;">
+        <div class="hero-bg-wrapper" id="heroBgWrapper">
+            <video autoplay loop muted playsinline poster="assets/hero-bg.jpg" class="hero-bg">
+                <source src="assets/Website 3.mp4" type="video/mp4">
+                <img src="assets/hero-bg.jpg" class="hero-bg" alt="Luxury Resort Beachfront Pool View">
+            </video>
+        </div>
+        <div class="hero-overlay"></div>
+        <canvas id="particles-canvas"></canvas>
+        <div class="hero-content">
+            <p class="hero-preheading">The Epitome of Luxury & Tranquility</p>
+            <h1 class="hero-heading">Unveil Elegance<br>Beyond Imagination</h1>
+            <p class="hero-desc">Discover a sanctuary of bespoke luxury, where soft waves meet curated Michelin-star dining, private infinity pools, and five-star hospitality tailored solely for you.</p>
+        </div>
+
+        <!-- Glassmorphism Booking Form Floating -->
+        <div class="booking-form-wrapper" id="bookingFormContainer">
+            <form class="booking-form" id="bookingForm" onsubmit="validateBooking(event)">
+                <div class="form-group">
+                    <label for="arrivalDate">Arrival</label>
+                    <div class="form-input-container">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <input type="date" id="arrivalDate" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="departureDate">Departure</label>
+                    <div class="form-input-container">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <input type="date" id="departureDate" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Guests</label>
+                    <div class="form-input-container">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        <select id="guests">
+                            <option value="1">1 Guest</option>
+                            <option value="2" selected>2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5+">5+ Guests</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="roomType">Sanctuary</label>
+                    <div class="form-input-container">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                        <select id="roomType">
+                            <option value="presidential">Presidential Suite</option>
+                            <option value="penthouse">Grand Penthouse</option>
+                            <option value="beachvilla">Royal Beach Villa</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-ripple" style="white-space: nowrap; height: 50px;">Check Availability</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 2. Featured Rooms Section -->
+    <section id="rooms">
+        <!-- 3D Video Background for Rooms Section -->
+        <div class="section-bg-video-wrapper">
+            <video muted playsinline preload="auto" class="section-bg-video" id="roomsBgVideo">
+                <source src="assets/Website 2.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="section-header reveal">
+            <p class="section-pre">Elegant Accommodation</p>
+            <h2 class="section-title">Signature Sanctuaries</h2>
+            <div class="section-line"></div>
+            <p class="section-desc">Retreat to spaces meticulously designed with exquisite marble, plush luxury linens, state-of-the-art automation, and panoramic views of the turquoise ocean.</p>
+        </div>
+
+        <div class="rooms-grid">
+            <!-- Room 1 -->
+            <div class="room-card reveal">
+                <div class="room-img-container">
+                    <span class="room-tag">Popular</span>
+                    <img src="assets/bedroom.jpg" class="room-img" alt="Presidential Ocean Suite Interior">
+                </div>
+                <div class="room-body">
+                    <h3 class="room-name">Presidential Suite</h3>
+                    <div class="room-price-wrapper">
+                        <span class="room-price">$1,250</span>
+                        <span class="room-price-unit">/ Night</span>
+                    </div>
+                    <div class="room-specs">
+                        <div class="room-spec-item">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5"></path></svg>
+                            <span>1200 sq ft</span>
+                        </div>
+                        <div class="room-spec-item">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                            <span>Ocean View</span>
+                        </div>
+                    </div>
+                    <ul class="room-features">
+                        <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Private Pool</li>
+                        <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 24/7 Butler</li>
+                        <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Balcony</li>
+                        <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> High-Tech A/V</li>
+                    </ul>
+                    <button onclick="openBookingModal('presidential')" class="btn-outline room-btn" style="cursor:pointer;">Reserve Sanctuary</button>
+                </div>
+            </div>
+
+            <!-- Room 2 -->
+            <div class="room-card reveal">
+                <div class="room-img-container">
+                    <span class="room-tag">Exclusive</span>
+                    <img src="assets/Website Assets Roof Top.png" class="room-img" alt="Grand Penthouse Suite Sunset View">
+                </div>
+                <div class="room-body">
+                    <h3 class="room-name">Grand Penthouse</h3>
+                    <div class="room-price-wrapper">
+                        <span class="room-price">$2,400</span>
+                        <span class="room-price-unit">/ Night</span>
+                    </div>
+                    <div class="room-specs">
+                        <div class="room-spec-item">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5"></path></svg>
+                            <span>1800 sq ft</span>
+                        </div>
+                        <div class="room-spec-item">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                            <span>360° Vista</span>
+                        </div>
+                    </div>
+                    <ul class="room-features">
+                        <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Rooftop Deck</li>
+                        <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Private Jacuzzi</li>
+                        <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Wine Cellar</li>
+                        <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Fire Pit Lounge</li>
+                    </ul>
+                    <button onclick="openBookingModal('penthouse')" class="btn-outline room-btn" style="cursor:pointer;">Reserve Sanctuary</button>
+                </div>
+            </div>
+
+            <!-- Room 3 -->
+            <div class="room-card reveal">
+                <div class="room-img-container">
+                    <span class="room-tag">Elite VIP</span>
+                    <img src="assets/Website Assets Real State.png" class="room-img" alt="Royal Beachfront Villa Front View">
+                </div>
+                <div class="room-body">
+                    <h3 class="room-name">Royal Beach Villa</h3>
+                    <div class="room-price-wrapper">
+                        <span class="room-price">$3,800</span>
+                        <span class="room-price-unit">/ Night</span>
+                    </div>
+                    <div class="room-specs">
+                        <div class="room-spec-item">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5"></path></svg>
+                            <span>2500 sq ft</span>
+                        </div>
+                        <div class="room-spec-item">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                            <span>Private Beach</span>
+                        </div>
+                    </div>
+                    <ul class="room-features">
+                        <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Private Chef</li>
+                        <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Dedicated Gym</li>
+                        <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Private Boat Dock</li>
+                        <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 24/7 Concierge</li>
+                    </ul>
+                    <button onclick="openBookingModal('beachvilla')" class="btn-outline room-btn" style="cursor:pointer;">Reserve Sanctuary</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Amenities Section -->
+    <section id="amenities">
+        <!-- 3D Video Background for Amenities Section -->
+        <div class="section-bg-video-wrapper">
+            <video autoplay loop muted playsinline class="section-bg-video">
+                <source src="assets/website 1.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="section-header reveal">
+            <p class="section-pre">Elite Amenities</p>
+            <h2 class="section-title">Indulgence Defined</h2>
+            <div class="section-line"></div>
+            <p class="section-desc">Experience services and spaces structured with your ultimate relaxation and high comfort in mind.</p>
+        </div>
+
+        <div class="amenities-grid">
+            <!-- Card 1: Spa -->
+            <div class="amenity-card reveal">
+                <div class="amenity-icon-wrapper">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                </div>
+                <h3 class="amenity-name">Soma Wellness Spa</h3>
+                <p class="amenity-desc">Unwind with holistic aromatherapy massages, herbal mineral baths, and custom facials administered by master therapist experts.</p>
+            </div>
+
+            <!-- Card 2: Pool -->
+            <div class="amenity-card reveal">
+                <div class="amenity-icon-wrapper">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                </div>
+                <h3 class="amenity-name">Oasis Infinity Pool</h3>
+                <p class="amenity-desc">Swim along the edge of the sky in our heated salt-water pool, complete with private cabanas and handcrafted sunset signature cocktails.</p>
+            </div>
+
+            <!-- Card 3: Restaurant -->
+            <div class="amenity-card reveal">
+                <div class="amenity-icon-wrapper">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="amenity-name">L'Etoile Dining</h3>
+                <p class="amenity-desc">Savor seasonal tasting menus designed by our three Michelin-star culinary squad, showcasing organic local ingredients.</p>
+            </div>
+
+            <!-- Card 4: Gym -->
+            <div class="amenity-card reveal">
+                <div class="amenity-icon-wrapper">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h3 class="amenity-name">Elite Athletic Club</h3>
+                <p class="amenity-desc">Maximize your potential with Technogym equipment, private yoga zones, and personalized workout regimes with elite trainers.</p>
+            </div>
+
+            <!-- Card 5: WiFi -->
+            <div class="amenity-card reveal">
+                <div class="amenity-icon-wrapper">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071a9.9 9.9 0 0114.14 0M1.2 7.8a15.4 15.4 0 0121.6 0"></path></svg>
+                </div>
+                <h3 class="amenity-name">Seamless Connectivity</h3>
+                <p class="amenity-desc">Enjoy lightning-fast fiber optic Wi-Fi coverage across all beachfronts, rooms, and gardens to keep you linked effortlessly.</p>
+            </div>
+
+            <!-- Card 6: Chauffeur -->
+            <div class="amenity-card reveal">
+                <div class="amenity-icon-wrapper">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                </div>
+                <h3 class="amenity-name">VIP Valet & Chauffeur</h3>
+                <p class="amenity-desc">Arrive in comfort and absolute privacy with our luxury airport transfer options, featuring Roll Royce sedans and helicopter charters.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Gallery Section -->
+    <section id="gallery">
+        <div class="section-header reveal">
+            <p class="section-pre">Visual Gallery</p>
+            <h2 class="section-title">Palace Portrayal</h2>
+            <div class="section-line"></div>
+            <p class="section-desc">Glimpse the luxurious details, architectural geometry, and beautiful vistas that await you at our resort.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- Item 1 (Wide) -->
+            <div class="gallery-item col-2 reveal" onclick="openLightbox(0)">
+                <img src="assets/hero-bg.jpg" class="gallery-img" alt="Infinity Pool Facing Ocean">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <p>Oasis Waters</p>
+                        <h4>Infinity Horizon Pool</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 (Tall) -->
+            <div class="gallery-item row-2 reveal" onclick="openLightbox(1)">
+                <img src="assets/lobby.png" class="gallery-img" alt="Grand Entrance Corridor">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <p>Architecture</p>
+                        <h4>Grand Entrance Lobby</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="gallery-item reveal" onclick="openLightbox(2)">
+                <img src="assets/bedroom.jpg" class="gallery-img" alt="Luxury Suite Bed Setup">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <p>Sanctuary</p>
+                        <h4>Presidential Suite</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4 (Tall) -->
+            <div class="gallery-item row-2 reveal" onclick="openLightbox(3)">
+                <img src="assets/Website Living room.png" class="gallery-img" alt="Luxury Double Height Living Room">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <p>VIP Lounges</p>
+                        <h4>Royal Living Suite</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="gallery-item reveal" onclick="openLightbox(4)">
+                <img src="assets/Website Assets Roof Top.png" class="gallery-img" alt="Rooftop Wooden Terrace Lounge">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <p>Outdoor Retreat</p>
+                        <h4>Sunset Terrace Lounge</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 6 (Wide) -->
+            <div class="gallery-item col-2 reveal" onclick="openLightbox(5)">
+                <img src="assets/facade.jpg" class="gallery-img" alt="Classical Hotel Facade Night View">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <p>Palace Exterior</p>
+                        <h4>Hotel Main Facade</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Lightbox Element -->
+    <div class="lightbox" id="galleryLightbox">
+        <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close Lightbox">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <button class="lightbox-nav prev" onclick="navigateLightbox(-1)" aria-label="Previous Image">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <div class="lightbox-content-wrapper">
+            <img src="" class="lightbox-img" id="lightboxImg" alt="Lightbox Image Details">
+            <div class="lightbox-caption" id="lightboxCaption">Caption Text</div>
+        </div>
+        <button class="lightbox-nav next" onclick="navigateLightbox(1)" aria-label="Next Image">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+    </div>
+
+    <!-- 5. Why Choose Us Section (About) -->
+    <section id="about">
+        <div class="why-us">
+            <!-- Left: Interactive Image Layout -->
+            <div class="why-us-image-side reveal">
+                <div class="why-us-frame" id="whyUsFrame">
+                    <img src="assets/lobby.png" class="why-us-img" alt="Hotel Lobby Classical Gold Chandeliers">
+                </div>
+                <div class="why-us-badge">
+                    <div class="number">5★</div>
+                    <div class="label">Elite Luxury</div>
+                </div>
+            </div>
+
+            <!-- Right: Explanatory Copy & counters -->
+            <div class="why-us-content-side reveal">
+                <p class="section-pre" style="text-align: left;">Bespoke Hospitality</p>
+                <h2 class="why-us-title">The Legacy of Grandeur</h2>
+                <p class="why-us-desc">For over two decades, Aurelia has redefined high luxury hospitality. We craft personalized escapes where your preferences are remembered, your desires anticipated, and every detail polished to absolute perfection.</p>
+                
+                <ul class="why-us-points">
+                    <li>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                        <div>
+                            <h5>Uncompromising Elite Privacy</h5>
+                            <p>Gated private properties, soundproof villas, and customized access ensure absolute security for high-profile stays.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5a2 2 0 10-2 2h2z"></path></svg>
+                        <div>
+                            <h5>Bespoke Curated Guest Plan</h5>
+                            <p>Every guest is assigned a private elite butler to manage itinerary schedules, private chef plans, and local excursions.</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- Animated Counters -->
+                <div class="counters-grid" id="countersContainer">
+                    <div class="counter-item">
+                        <div class="counter-num-wrapper">
+                            <span class="counter-num" data-target="18">0</span><span>+</span>
+                        </div>
+                        <p>Global Awards</p>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-num-wrapper">
+                            <span class="counter-num" data-target="45">0</span><span>k+</span>
+                        </div>
+                        <p>Happy Guests</p>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-num-wrapper">
+                            <span class="counter-num" data-target="120">0</span>
+                        </div>
+                        <p>Luxury Suites</p>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-num-wrapper">
+                            <span class="counter-num" data-target="25">0</span>
+                        </div>
+                        <p>Elite Years</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="section-header reveal">
+            <p class="section-pre">Whispers of Delight</p>
+            <h2 class="section-title">Stories of Grandeur</h2>
+            <div class="section-line"></div>
+            <p class="section-desc">Read reviews shared by our distinguished international guests who experienced the Aurelia sanctuary.</p>
+        </div>
+
+        <div class="testimonial-carousel-wrapper reveal">
+            <button class="carousel-btn prev" id="carouselPrev" aria-label="Previous Slide">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+            <div class="testimonial-track-container">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <!-- Slide 1 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <svg class="quote-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 14.725c0-5.141 3.892-10.519 10-11.725l.944 2c-3.077 1.183-4.944 3.738-4.944 6.725h4v7h-10v-4zm-13 0c0-5.141 3.892-10.519 10-11.725l.944 2c-3.077 1.183-4.944 3.738-4.944 6.725h4v7h-10v-4z"/></svg>
+                            <div class="guest-avatar-wrapper">
+                                <div class="guest-avatar">VS</div>
+                            </div>
+                            <div class="stars-container">
+                                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </div>
+                            <p class="guest-quote">"An absolute masterpiece of hospitality. The beachfront villa offered complete privacy, the food at L'Etoile was breathtaking, and my private butler anticipated every request before I even asked. I will return every single year."</p>
+                            <h4 class="guest-name">Victoria Stirling</h4>
+                            <p class="guest-title">Royal Patron & Entrepreneur</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <svg class="quote-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 14.725c0-5.141 3.892-10.519 10-11.725l.944 2c-3.077 1.183-4.944 3.738-4.944 6.725h4v7h-10v-4zm-13 0c0-5.141 3.892-10.519 10-11.725l.944 2c-3.077 1.183-4.944 3.738-4.944 6.725h4v7h-10v-4z"/></svg>
+                            <div class="guest-avatar-wrapper">
+                                <div class="guest-avatar">MK</div>
+                            </div>
+                            <div class="stars-container">
+                                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </div>
+                            <p class="guest-quote">"The spa is in a class of its own. I have traveled to resorts globally, but the level of detailing, soundproof rooms, high-tech amenities, and ambient serenity here is unmatched. Aurelia is a jewel of modern design."</p>
+                            <h4 class="guest-name">Marcus Kaelen</h4>
+                            <p class="guest-title">Architectural Designer</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <svg class="quote-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 14.725c0-5.141 3.892-10.519 10-11.725l.944 2c-3.077 1.183-4.944 3.738-4.944 6.725h4v7h-10v-4zm-13 0c0-5.141 3.892-10.519 10-11.725l.944 2c-3.077 1.183-4.944 3.738-4.944 6.725h4v7h-10v-4z"/></svg>
+                            <div class="guest-avatar-wrapper">
+                                <div class="guest-avatar">AH</div>
+                            </div>
+                            <div class="stars-container">
+                                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </div>
+                            <p class="guest-quote">"Everything was seamless. The booking form, check-in, and the private dock transfers. We held our family event here, and the team made us feel like royalty. Unparalleled luxury from start to finish."</p>
+                            <h4 class="guest-name">Alaina Hendrick</h4>
+                            <p class="guest-title">Philanthropist</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-btn next" id="carouselNext" aria-label="Next Slide">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+            <div class="carousel-dots" id="carouselDots">
+                <!-- Dots generated in JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================
+         BOOKING & PAYMENT MODAL (in-page)
+    ==================================== -->
+    <div class="booking-modal-overlay" id="bookingModalOverlay" onclick="handleOverlayClick(event)">
+        <div class="booking-modal" id="bookingModal">
+
+            <!-- Close Button -->
+            <button class="bm-close-btn" onclick="closeBookingModal()" aria-label="Close">&#x2715;</button>
+
+            <!-- Left Panel: Room Details -->
+            <div class="bm-left">
+                <!-- Room Tabs -->
+                <div class="bm-room-tabs">
+                    <button class="bm-tab-btn" id="bm-tab-presidential" onclick="bmSelectRoom('presidential')">Presidential Suite</button>
+                    <button class="bm-tab-btn" id="bm-tab-penthouse" onclick="bmSelectRoom('penthouse')">Grand Penthouse</button>
+                    <button class="bm-tab-btn" id="bm-tab-beachvilla" onclick="bmSelectRoom('beachvilla')">Royal Beach Villa</button>
+                </div>
+
+                <!-- Room Showcase -->
+                <img id="bmRoomImg" src="assets/bedroom.jpg" class="bm-room-img" alt="Room">
+                <h2 class="bm-room-title" id="bmRoomTitle">Presidential Suite</h2>
+                <div class="bm-room-specs" id="bmRoomSpecs">1200 sq ft • Ocean View • Sleeps 2</div>
+                <p class="bm-room-desc" id="bmRoomDesc">The Presidential Suite is our flagship beachfront retreat, featuring a private infinity pool, a dedicated butler team, marble bathrooms, and smart home automation.</p>
+
+                <div class="bm-inclusions-title">Sanctuary Inclusions</div>
+                <div class="bm-inclusions-grid" id="bmInclusionsGrid">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+            <!-- Right Panel: Booking Form + Payment -->
+            <div class="bm-right">
+                <div class="bm-form-title">Reserve Sanctuary</div>
+                <div class="bm-form-subtitle">SECURE PAYMENT · ALL METHODS ACCEPTED</div>
+
+                <form id="bmCheckoutForm" onsubmit="bmHandlePayment(event)" autocomplete="off">
+
+                    <div class="bm-field">
+                        <label>Full Name</label>
+                        <input type="text" id="bmName" placeholder="Your Full Name" required>
+                    </div>
+                    <div class="bm-field">
+                        <label>Email Address</label>
+                        <input type="email" id="bmEmail" placeholder="your@email.com" required>
+                    </div>
+                    <div class="bm-field">
+                        <label>Phone Number</label>
+                        <input type="tel" id="bmPhone" placeholder="+91 00000 00000" required>
+                    </div>
+
+                    <div class="bm-row">
+                        <div class="bm-field">
+                            <label>Check-In Date</label>
+                            <input type="date" id="bmCheckIn" onchange="bmCalculateTotal()" required>
+                        </div>
+                        <div class="bm-field">
+                            <label>Check-Out Date</label>
+                            <input type="date" id="bmCheckOut" onchange="bmCalculateTotal()" required>
+                        </div>
+                    </div>
+
+                    <div class="bm-field">
+                        <label>Number of Guests</label>
+                        <select id="bmGuests">
+                            <option value="1">1 Guest</option>
+                            <option value="2" selected>2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5 Guests</option>
+                            <option value="6">6 Guests</option>
+                        </select>
+                    </div>
+
+                    <!-- Price Receipt -->
+                    <div class="bm-receipt">
+                        <div class="bm-receipt-row">
+                            <span id="bmReceiptRate">$1,250 / Night</span>
+                            <span class="val" id="bmReceiptNights">Select dates</span>
+                        </div>
+                        <div class="bm-receipt-row">
+                            <span>Taxes & Service</span>
+                            <span class="val" id="bmReceiptTax">—</span>
+                        </div>
+                        <div class="bm-receipt-row total">
+                            <span>Grand Total (INR)</span>
+                            <span class="val" id="bmReceiptTotal">—</span>
+                        </div>
+                    </div>
+
+                    <!-- Pay Button -->
+                    <button type="submit" class="bm-pay-btn" id="bmPayBtn" disabled>
+                        🔒 Select Dates to Unlock Payment
+                    </button>
+
+                    <!-- Payment Method Badges -->
+                    <div class="bm-pay-methods">
+                        <span class="bm-pay-badge">💳 VISA</span>
+                        <span class="bm-pay-badge">🟠 Mastercard</span>
+                        <span class="bm-pay-badge">🟣 PhonePe</span>
+                        <span class="bm-pay-badge">🔵 Paytm</span>
+                        <span class="bm-pay-badge">⚡ BHIM UPI</span>
+                        <span class="bm-pay-badge">📱 GPay</span>
+                        <span class="bm-pay-badge">🏦 Net Banking</span>
+                        <span class="bm-pay-badge">📷 UPI QR</span>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Payment Success Overlay -->
+            <div class="bm-success-overlay" id="bmSuccessOverlay">
+                <div class="bm-success-icon">🏆</div>
+                <div class="bm-success-title">Booking Confirmed!</div>
+                <p class="bm-success-desc" id="bmSuccessDesc">
+                    Your luxury sanctuary has been reserved. A confirmation receipt has been sent to your email.
+                </p>
+                <button class="bm-whatsapp-btn" id="bmWhatsappBtn" onclick="bmOpenWhatsApp()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Confirm on WhatsApp
+                </button>
+                <button class="bm-close-success" onclick="closeBmSuccess()">Close & Return to Resort</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================
+         CUSTOM PAYMENT GATEWAY MODAL (Razorpay-style)
+    ================================================ -->
+    <div class="pg-overlay" id="pgOverlay">
+        <div class="pg-box" id="pgBox">
+
+            <!-- Left: Order Summary -->
+            <div class="pg-left">
+                <div class="pg-brand">
+                    <div class="pg-brand-icon">👑</div>
+                    <div class="pg-brand-name">Aurelia Resort &amp; Spa</div>
+                </div>
+                <div class="pg-amount-label">Amount Payable</div>
+                <div class="pg-amount" id="pgAmount">₹0</div>
+                <hr class="pg-divider">
+                <div class="pg-detail"><span class="lbl">Suite</span><span class="val" id="pgSuite">—</span></div>
+                <div class="pg-detail"><span class="lbl">Nights</span><span class="val" id="pgNights">—</span></div>
+                <div class="pg-detail"><span class="lbl">Check-in</span><span class="val" id="pgCheckin">—</span></div>
+                <div class="pg-detail"><span class="lbl">Check-out</span><span class="val" id="pgCheckout">—</span></div>
+                <div class="pg-detail"><span class="lbl">Guest</span><span class="val" id="pgGuest">—</span></div>
+                <div class="pg-secure">
+                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Secured by 256-bit SSL Encryption
+                </div>
+                <div class="pg-rzp-badge">
+                    Powered by <span>Razorpay</span>
+                </div>
+            </div>
+
+            <!-- Right: Payment Methods -->
+            <div class="pg-right">
+                <div class="pg-right-header" style="padding-bottom:14px;">
+                    <div class="pg-right-title">Choose Payment Method</div>
+                    <button class="pg-close-btn" onclick="closePg()" aria-label="Close">✕</button>
+                </div>
+
+                <!-- Tab + Panel split -->
+                <div style="display:flex; flex:1; overflow:hidden;">
+
+                    <!-- Method list -->
+                    <div style="width:200px; border-right:1px solid #f1f5f9; overflow-y:auto; flex-shrink:0;">
+                        <div class="pg-method-tab active" id="tab-upi" onclick="pgTab('upi')">
+                            <div class="pg-method-icon">📱</div>
+                            <div><div class="pg-method-label">UPI</div><div class="pg-method-sub">PhonePe, BHIM, GPay</div></div>
+                        </div>
+                        <div class="pg-method-tab" id="tab-cards" onclick="pgTab('cards')">
+                            <div class="pg-method-icon">💳</div>
+                            <div><div class="pg-method-label">Cards</div><div class="pg-method-sub">VISA, Mastercard, RuPay</div></div>
+                        </div>
+                        <div class="pg-method-tab" id="tab-wallets" onclick="pgTab('wallets')">
+                            <div class="pg-method-icon">👛</div>
+                            <div><div class="pg-method-label">Wallets</div><div class="pg-method-sub">Paytm, PhonePe, Freecharge</div></div>
+                        </div>
+                        <div class="pg-method-tab" id="tab-netbanking" onclick="pgTab('netbanking')">
+                            <div class="pg-method-icon">🏦</div>
+                            <div><div class="pg-method-label">Net Banking</div><div class="pg-method-sub">All Indian Banks</div></div>
+                        </div>
+                        <div class="pg-method-tab" id="tab-emi" onclick="pgTab('emi')">
+                            <div class="pg-method-icon">📅</div>
+                            <div><div class="pg-method-label">EMI</div><div class="pg-method-sub">0% Interest options</div></div>
+                        </div>
+                    </div>
+
+                    <!-- Panel area -->
+                    <div style="flex:1; display:flex; flex-direction:column; overflow:hidden; position:relative;">
+
+                        <!-- UPI Panel -->
+                        <div class="pg-panel active" id="panel-upi">
+                            <div class="pg-upi-qr">
+                                <img id="pgQrImg" class="pg-qr-img" src="" alt="UPI QR Code">
+                                <div class="pg-qr-hint">📷 Scan with any UPI app to pay instantly</div>
+                            </div>
+                            <div class="pg-upi-apps">
+                                <div class="pg-app-btn" onclick="pgPayNow('PhonePe UPI')">🟣<span>PhonePe</span></div>
+                                <div class="pg-app-btn" onclick="pgPayNow('Google Pay')">🔵<span>GPay</span></div>
+                                <div class="pg-app-btn" onclick="pgPayNow('BHIM UPI')">⚡<span>BHIM</span></div>
+                                <div class="pg-app-btn" onclick="pgPayNow('Paytm UPI')">🔵<span>Paytm</span></div>
+                            </div>
+                            <div class="pg-or"><span>OR ENTER UPI ID</span></div>
+                            <input class="pg-input" id="pgUpiId" placeholder="yourname@upi / 9999999999@paytm" style="margin-bottom:0;">
+                        </div>
+
+                        <!-- Cards Panel -->
+                        <div class="pg-panel" id="panel-cards">
+                            <div class="pg-card-logos">
+                                <div class="pg-card-logo" style="color:#1a56db;">VISA</div>
+                                <div class="pg-card-logo">MC</div>
+                                <div class="pg-card-logo" style="color:#c2340d;">RuPay</div>
+                                <div class="pg-card-logo" style="color:#009b77;">Amex</div>
+                                <div class="pg-card-logo">Diners</div>
+                            </div>
+                            <div class="bm-field" style="margin-bottom:12px;">
+                                <div class="pg-field-label">Card Number</div>
+                                <input class="pg-input" id="pgCardNum" placeholder="0000 0000 0000 0000" maxlength="19" oninput="this.value=this.value.replace(/[^0-9]/g,'').replace(/(.{4})/g,'$1 ').trim()">
+                            </div>
+                            <div class="bm-field" style="margin-bottom:12px;">
+                                <div class="pg-field-label">Cardholder Name</div>
+                                <input class="pg-input" id="pgCardName" placeholder="As on card">
+                            </div>
+                            <div class="pg-card-grid">
+                                <div>
+                                    <div class="pg-field-label">Expiry (MM/YY)</div>
+                                    <input class="pg-input" id="pgExpiry" placeholder="MM / YY" maxlength="7" oninput="let v=this.value.replace(/\D/g,'');if(v.length>=2)v=v.slice(0,2)+'/'+v.slice(2);this.value=v;">
+                                </div>
+                                <div>
+                                    <div class="pg-field-label">CVV</div>
+                                    <input class="pg-input" id="pgCvv" placeholder="•••" maxlength="4" type="password">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Wallets Panel -->
+                        <div class="pg-panel" id="panel-wallets">
+                            <div class="pg-wallet-grid">
+                                <div class="pg-wallet-btn" onclick="pgPayNow('PhonePe Wallet')">
+                                    <div class="pg-wallet-icon">🟣</div>
+                                    <div><div class="pg-wallet-name">PhonePe</div><div class="pg-wallet-sub">Wallet</div></div>
+                                </div>
+                                <div class="pg-wallet-btn" onclick="pgPayNow('Paytm Wallet')">
+                                    <div class="pg-wallet-icon">🔵</div>
+                                    <div><div class="pg-wallet-name">Paytm</div><div class="pg-wallet-sub">Wallet</div></div>
+                                </div>
+                                <div class="pg-wallet-btn" onclick="pgPayNow('Amazon Pay')">
+                                    <div class="pg-wallet-icon">🟡</div>
+                                    <div><div class="pg-wallet-name">Amazon Pay</div><div class="pg-wallet-sub">Wallet</div></div>
+                                </div>
+                                <div class="pg-wallet-btn" onclick="pgPayNow('Freecharge Wallet')">
+                                    <div class="pg-wallet-icon">🟢</div>
+                                    <div><div class="pg-wallet-name">Freecharge</div><div class="pg-wallet-sub">Wallet</div></div>
+                                </div>
+                                <div class="pg-wallet-btn" onclick="pgPayNow('Mobikwik Wallet')">
+                                    <div class="pg-wallet-icon">🔴</div>
+                                    <div><div class="pg-wallet-name">Mobikwik</div><div class="pg-wallet-sub">Wallet</div></div>
+                                </div>
+                                <div class="pg-wallet-btn" onclick="pgPayNow('JioMoney Wallet')">
+                                    <div class="pg-wallet-icon">🔷</div>
+                                    <div><div class="pg-wallet-name">JioMoney</div><div class="pg-wallet-sub">Wallet</div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Net Banking Panel -->
+                        <div class="pg-panel" id="panel-netbanking">
+                            <div class="pg-bank-grid" id="pgBankGrid">
+                                <div class="pg-bank-btn" onclick="pgSelectBank(this,'SBI')"><span class="pg-bank-icon">🏛</span>SBI</div>
+                                <div class="pg-bank-btn" onclick="pgSelectBank(this,'HDFC')"><span class="pg-bank-icon">🏦</span>HDFC</div>
+                                <div class="pg-bank-btn" onclick="pgSelectBank(this,'ICICI')"><span class="pg-bank-icon">🏛</span>ICICI</div>
+                                <div class="pg-bank-btn" onclick="pgSelectBank(this,'Axis')"><span class="pg-bank-icon">🏦</span>Axis</div>
+                                <div class="pg-bank-btn" onclick="pgSelectBank(this,'Kotak')"><span class="pg-bank-icon">🏛</span>Kotak</div>
+                                <div class="pg-bank-btn" onclick="pgSelectBank(this,'PNB')"><span class="pg-bank-icon">🏦</span>PNB</div>
+                                <div class="pg-bank-btn" onclick="pgSelectBank(this,'BOB')"><span class="pg-bank-icon">🏛</span>Bank of Baroda</div>
+                                <div class="pg-bank-btn" onclick="pgSelectBank(this,'Canara')"><span class="pg-bank-icon">🏦</span>Canara Bank</div>
+                                <div class="pg-bank-btn" onclick="pgSelectBank(this,'Union')"><span class="pg-bank-icon">🏛</span>Union Bank</div>
+                                <div class="pg-bank-btn" onclick="pgSelectBank(this,'Yes')"><span class="pg-bank-icon">🏦</span>Yes Bank</div>
+                            </div>
+                        </div>
+
+                        <!-- EMI Panel -->
+                        <div class="pg-panel" id="panel-emi">
+                            <div class="pg-emi-grid" id="pgEmiGrid">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Processing Screen -->
+                        <div class="pg-processing" id="pgProcessing">
+                            <div class="pg-spinner"></div>
+                            <div class="pg-processing-title">Processing Payment…</div>
+                            <div class="pg-processing-sub" id="pgProcessingSub">Connecting to bank securely</div>
+                        </div>
+
+                        <!-- Success Screen -->
+                        <div class="pg-success" id="pgSuccessScreen">
+                            <div class="pg-success-circle">✓</div>
+                            <div class="pg-success-title">Payment Successful!</div>
+                            <div class="pg-success-txn">Transaction ID: <code id="pgTxnId">—</code></div>
+                            <div class="pg-success-amount" id="pgSuccessAmt">₹0</div>
+                            <button class="pg-wa-btn" onclick="pgOpenWhatsApp()">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                Confirm on WhatsApp
+                            </button>
+                            <button class="pg-done-btn" onclick="pgDone()">Done • Return to Resort</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Pay Now action footer -->
+                <div class="pg-pay-action" id="pgPayAction">
+                    <button class="pg-pay-action-btn" onclick="pgPayNow()" id="pgPayActionBtn">
+                        🔒 Pay Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Footer & Newsletter -->
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <!-- Brand Column -->
+            <div class="footer-column">
+                <a href="#home" class="footer-logo">👑 AURELIA</a>
+                <p class="footer-desc">Experience the pinnacle of high hospitality, where every detail is tailored to your taste. Retreat to elite beachfront settings, Michelin culinary experiences, and absolute tranquility.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Facebook">
+                        <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h4 class="footer-title">Resort Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#rooms">Rooms & Suites</a></li>
+                    <li><a href="#amenities">Luxury Amenities</a></li>
+                    <li><a href="#gallery">Palace Gallery</a></li>
+                    <li><a href="#about">About Aurelia</a></li>
+                </ul>
+            </div>
+
+            <!-- Guest Services -->
+            <div class="footer-column">
+                <h4 class="footer-title">Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">Soma Wellness Spa</a></li>
+                    <li><a href="#about">Michelin Tasting Menu</a></li>
+                    <li><a href="#contact">VIP Helicopter Charter</a></li>
+                    <li><a href="#contact">Private Concierge Desk</a></li>
+                    <li><a href="#contact">Book Excursions</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact & Newsletter -->
+            <div class="footer-column">
+                <h4 class="footer-title">Newsletter & Contact</h4>
+                <div class="footer-info">
+                    <div class="footer-info-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        <span>Aurelia Boulevard 77, Sapphire Bay, Luxury Coast</span>
+                    </div>
+                    <div class="footer-info-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        <span>+1 (800) 777-AURELIA</span>
+                    </div>
+                </div>
+
+                <form class="newsletter-form" id="newsletterForm" onsubmit="validateNewsletter(event)">
+                    <div class="newsletter-input-container">
+                        <input type="email" class="newsletter-input" id="newsletterEmail" placeholder="Your Luxury Email Address" required>
+                        <button type="submit" class="newsletter-btn" aria-label="Subscribe">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                    <span class="newsletter-success" id="newsletterSuccess">Subscribed to private updates.</span>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer Bottom Links & Copyright -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 Aurelia Resort & Spa. All Luxury Rights Reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Access Statement</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interactive Code -->
+    <script>
+        /* DOM Elements setup */
+        const mainHeader = document.getElementById('mainHeader');
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const navLinks = document.getElementById('navLinks');
+        const scrollProgress = document.getElementById('scrollProgress');
+        const cursorGlow = document.getElementById('cursorGlow');
+        const cursorDot = document.getElementById('cursorDot');
+        const heroBgWrapper = document.getElementById('heroBgWrapper');
+        const particlesCanvas = document.getElementById('particles-canvas');
+        const whyUsFrame = document.getElementById('whyUsFrame');
+        const customScrollThumb = document.getElementById('customScrollThumb');
+        const bgVideos = document.querySelectorAll('.section-bg-video');
+
+        /* Rooms Video Scroll-Scrub setup */
+        const roomsSection = document.getElementById('rooms');
+        const roomsVideo = document.getElementById('roomsBgVideo');
+        let targetVideoTime = 0;
+        let currentVideoTime = 0;
+        const lerpFactor = 0.08; // Smoothness factor
+
+        /* 1. Custom Interactive Cursor (Desktop Only) */
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        
+        if (!isTouchDevice) {
+            cursorGlow.style.display = 'block';
+            cursorDot.style.display = 'block';
+            
+            document.addEventListener('mousemove', (e) => {
+                const posX = e.clientX;
+                const posY = e.clientY;
+                
+                // Cursor dot instant follow
+                cursorDot.style.left = `${posX}px`;
+                cursorDot.style.top = `${posY}px`;
+                
+                // Smooth lag trailing effect for ambient glow
+                cursorGlow.animate({
+                    left: `${posX}px`,
+                    top: `${posY}px`
+                }, { duration: 500, fill: 'forwards' });
+            });
+
+            // Scale up cursor on interactive hovers
+            const hoverables = document.querySelectorAll('a, button, select, input, .gallery-item, .room-card');
+            hoverables.forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    cursorDot.classList.add('cursor-hover');
+                });
+                item.addEventListener('mouseleave', () => {
+                    cursorDot.classList.remove('cursor-hover');
+                });
+            });
+        }
+
+        /* 2. Scroll Progress, Custom Scrollbar & Sticky Navbar Transition */
+        function updateCustomScrollbar() {
+            if (!customScrollThumb) return;
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if (scrollHeight <= 0) return;
+            const scrollRatio = window.scrollY / scrollHeight;
+            
+            const trackHeight = customScrollThumb.parentElement.clientHeight;
+            const thumbHeight = Math.max(35, trackHeight * (window.innerHeight / document.documentElement.scrollHeight));
+            customScrollThumb.style.height = `${thumbHeight}px`;
+            
+            const maxTop = trackHeight - thumbHeight;
+            customScrollThumb.style.top = `${scrollRatio * maxTop}px`;
+        }
+
+        function handleSectionBgParallax() {
+            bgVideos.forEach(video => {
+                if (video.id === 'roomsBgVideo') return;
+                const rect = video.parentElement.parentElement.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    const scrollOffset = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+                    const translateY = (scrollOffset - 0.5) * -60;
+                    const rotateX = (scrollOffset - 0.5) * -8;
+                    video.style.transform = `translate3d(0, ${translateY}px, 0) scale(1.1) rotateX(${rotateX}deg)`;
+                }
+            });
+        }
+
+        function updateRoomsVideoScroll() {
+            if (!roomsVideo || !roomsSection || isNaN(roomsVideo.duration)) return;
+            
+            const rect = roomsSection.getBoundingClientRect();
+            const sectionHeight = rect.height;
+            const top = rect.top;
+            
+            if (top < window.innerHeight && top + sectionHeight > 0) {
+                const startScroll = window.innerHeight;
+                const endScroll = -sectionHeight;
+                const totalScrollRange = startScroll - endScroll;
+                const currentScroll = startScroll - top;
+                
+                let progress = currentScroll / totalScrollRange;
+                progress = Math.max(0, Math.min(1, progress));
+                
+                targetVideoTime = progress * roomsVideo.duration;
+            }
+        }
+
+        function smoothVideoLoop() {
+            if (roomsVideo && !isNaN(roomsVideo.duration)) {
+                currentVideoTime += (targetVideoTime - currentVideoTime) * lerpFactor;
+                if (Math.abs(currentVideoTime - roomsVideo.currentTime) > 0.02) {
+                    roomsVideo.currentTime = currentVideoTime;
+                }
+            }
+            requestAnimationFrame(smoothVideoLoop);
+        }
+
+        // Start the smooth video loop
+        requestAnimationFrame(smoothVideoLoop);
+
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolledPercentage = (window.scrollY / windowHeight) * 100;
+            scrollProgress.style.width = `${scrolledPercentage}%`;
+
+            if (window.scrollY > 50) {
+                mainHeader.classList.add('scrolled');
+            } else {
+                mainHeader.classList.remove('scrolled');
+            }
+
+            // Highlighting navigation links actively on scroll
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-links a');
+            
+            let currentSectionId = '';
+            sections.forEach(sec => {
+                const sectionTop = sec.offsetTop;
+                const sectionHeight = sec.clientHeight;
+                if (window.scrollY >= (sectionTop - sectionHeight / 3)) {
+                    currentSectionId = sec.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${currentSectionId}`) {
+                    item.classList.add('active');
+                }
+            });
+
+            updateCustomScrollbar();
+            handleSectionBgParallax();
+            updateRoomsVideoScroll();
+        });
+
+        // Custom Scrollbar Drag Handler
+        if (customScrollThumb) {
+            let isDragging = false;
+            let startY = 0;
+            let startScrollTop = 0;
+
+            customScrollThumb.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                startY = e.clientY;
+                startScrollTop = window.scrollY;
+                customScrollThumb.classList.add('active');
+                document.body.style.userSelect = 'none';
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const deltaY = e.clientY - startY;
+                const trackHeight = customScrollThumb.parentElement.clientHeight;
+                const thumbHeight = customScrollThumb.clientHeight;
+                const maxTop = trackHeight - thumbHeight;
+                if (maxTop <= 0) return;
+                
+                const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const deltaScroll = (deltaY / maxTop) * scrollHeight;
+                window.scrollTo(0, startScrollTop + deltaScroll);
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isDragging) {
+                    isDragging = false;
+                    customScrollThumb.classList.remove('active');
+                    document.body.style.userSelect = '';
+                }
+            });
+
+            // Touch drag support for mobile
+            customScrollThumb.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                startY = e.touches[0].clientY;
+                startScrollTop = window.scrollY;
+                customScrollThumb.classList.add('active');
+            }, { passive: true });
+
+            document.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                const deltaY = e.touches[0].clientY - startY;
+                const trackHeight = customScrollThumb.parentElement.clientHeight;
+                const thumbHeight = customScrollThumb.clientHeight;
+                const maxTop = trackHeight - thumbHeight;
+                if (maxTop <= 0) return;
+                
+                const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const deltaScroll = (deltaY / maxTop) * scrollHeight;
+                window.scrollTo(0, startScrollTop + deltaScroll);
+            }, { passive: true });
+
+            document.addEventListener('touchend', () => {
+                if (isDragging) {
+                    isDragging = false;
+                    customScrollThumb.classList.remove('active');
+                }
+            });
+        }
+        
+        // Initial setup for custom scrollbar and video scroll animation
+        window.addEventListener('load', () => {
+            updateCustomScrollbar();
+            updateRoomsVideoScroll();
+        });
+        window.addEventListener('resize', () => {
+            updateCustomScrollbar();
+            updateRoomsVideoScroll();
+        });
+        if (roomsVideo) {
+            roomsVideo.addEventListener('loadedmetadata', updateRoomsVideoScroll);
+        }
+
+        /* 3. Mobile Navigation Menu Toggle */
+        hamburgerMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile nav when clicking menu link item
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        /* 4. Mouse-Move Parallax Hero Background */
+        if (!isTouchDevice) {
+            document.addEventListener('mousemove', (e) => {
+                const mouseX = e.clientX / window.innerWidth - 0.5;
+                const mouseY = e.clientY / window.innerHeight - 0.5;
+
+                // Subtle damp movement translation inside 3D coordinate space
+                heroBgWrapper.style.transform = `translate3d(${mouseX * -35}px, ${mouseY * -35}px, 0px) scale(1.05)`;
+            });
+        }
+
+        /* 5. Luxury Dust Floating Particles (Canvas) */
+        const ctx = particlesCanvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            particlesCanvas.width = window.innerWidth;
+            particlesCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * particlesCanvas.width;
+                this.y = Math.random() * particlesCanvas.height + particlesCanvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = -(Math.random() * 0.6 + 0.2);
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.fadeSpeed = Math.random() * 0.005 + 0.001;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                
+                // Gradually dim opacity as particle drifts upwards
+                this.opacity -= this.fadeSpeed;
+                
+                if (this.opacity <= 0 || this.y < 0 || this.x < 0 || this.x > particlesCanvas.width) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(243, 229, 171, ${this.opacity})`;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = '#D4AF37';
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(60, Math.floor(window.innerWidth / 20));
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, particlesCanvas.width, particlesCanvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        /* 6. Form Submission Validation (Newsletter & Booking) */
+        function validateBooking(event) {
+            event.preventDefault();
+            const arrivalInput = document.getElementById('arrivalDate').value;
+            const departureInput = document.getElementById('departureDate').value;
+            const arrival = new Date(arrivalInput);
+            const departure = new Date(departureInput);
+            const today = new Date();
+            today.setHours(0,0,0,0);
+
+            if (arrival < today) {
+                alert("Arrival date must be today or in the future.");
+                return;
+            }
+            if (departure <= arrival) {
+                alert("Departure date must be after arrival date.");
+                return;
+            }
+
+            // Booking success feedback
+            const bookingBtn = event.target.querySelector('button');
+            const originalText = bookingBtn.innerText;
+            bookingBtn.innerText = "Sending to WhatsApp...";
+            bookingBtn.disabled = true;
+
+            const guestsVal = document.getElementById('guests').value;
+            const roomTypeSelect = document.getElementById('roomType');
+            const roomKey = roomTypeSelect.value;
+            const roomTypeName = roomTypeSelect.options[roomTypeSelect.selectedIndex].text;
+
+            setTimeout(() => {
+                bookingBtn.innerText = "✓ Opening WhatsApp!";
+                bookingBtn.style.background = "#25D366"; // WhatsApp green
+                bookingBtn.style.color = "#FFFFFF";
+
+                // Build WhatsApp message
+                const waMessage = `Hello Aurelia Resort! 🌟
+
+I would like to check availability and make a booking enquiry.
+
+📅 *Arrival Date:* ${arrivalInput}
+📅 *Departure Date:* ${departureInput}
+👥 *Number of Guests:* ${guestsVal}
+🏰 *Preferred Sanctuary:* ${roomTypeName}
+
+Please confirm availability and share the booking details. Thank you!`;
+
+                const waUrl = `https://wa.me/919667212577?text=${encodeURIComponent(waMessage)}`;
+
+                setTimeout(() => {
+                    // Reset form and UI
+                    bookingBtn.innerText = originalText;
+                    bookingBtn.style.background = "";
+                    bookingBtn.style.color = "";
+                    bookingBtn.disabled = false;
+                    event.target.reset();
+
+                    // Open WhatsApp in new tab
+                    window.open(waUrl, '_blank');
+                }, 900);
+            }, 1200);
+        }
+
+        function validateNewsletter(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('newsletterEmail');
+            const successText = document.getElementById('newsletterSuccess');
+            const submitBtn = event.target.querySelector('button');
+            const originalBtnHtml = submitBtn.innerHTML;
+
+            const emailValue = emailInput.value.trim();
+            if (!emailValue) return;
+
+            // Show loading spinner
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<svg style="animation: spin 1s linear infinite; width:18px; height:18px;" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle style="opacity: 0.25;" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path style="opacity: 0.75;" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+
+            // FormSubmit AJAX — sends email to sainijiss726@gmail.com
+            const formData = new FormData();
+            formData.append('_subject', 'Aurelia Resort — Guest Interest Received!');
+            formData.append('_replyto', emailValue);
+            formData.append('_captcha', 'false');
+            formData.append('email', emailValue);
+            formData.append('message', `I am interested in Aurelia Resort & Spa. Please contact me at: ${emailValue}`);
+            formData.append('name', 'Interested Guest');
+
+            fetch("https://formsubmit.co/ajax/sainijiss726@gmail.com", {
+                method: "POST",
+                headers: { 'Accept': 'application/json' },
+                body: formData
+            })
+            .then(async response => {
+                const data = await response.json().catch(() => ({}));
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+
+                if (response.ok && data.success === 'true') {
+                    // Successfully sent!
+                    successText.innerText = "✓ Your interest has been sent to our inbox!";
+                    successText.style.color = "#10B981";
+                    successText.style.display = 'block';
+                    emailInput.value = '';
+                    setTimeout(() => {
+                        successText.style.display = 'none';
+                        successText.style.color = '';
+                    }, 6000);
+                } else {
+                    // FormSubmit returned non-ok — could be awaiting activation
+                    // Show user a message and open Gmail compose as fallback
+                    successText.innerText = "✓ Opening Gmail to complete — we will confirm shortly!";
+                    successText.style.color = "#C9A96E";
+                    successText.style.display = 'block';
+                    emailInput.value = '';
+                    setTimeout(() => {
+                        successText.style.display = 'none';
+                        successText.style.color = '';
+                    }, 7000);
+
+                    // Open Gmail in a new tab with pre-filled message
+                    const gmailBody = encodeURIComponent(`Hello Aurelia Resort Team,\n\nI am interested in your luxury resort and would like to know more about your offerings and availability.\n\nMy email: ${emailValue}\n\nPlease reach out to me at your earliest convenience.\n\nThank you!`);
+                    window.open(`https://mail.google.com/mail/?view=cm&to=sainijiss726@gmail.com&su=Aurelia+Resort+%E2%80%94+Guest+Interest&body=${gmailBody}`, '_blank');
+                }
+            })
+            .catch(error => {
+                console.error("FormSubmit error:", error);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+
+                // Network or CORS error — open Gmail compose directly
+                successText.innerText = "✓ Opening Gmail to send your interest!";
+                successText.style.color = "#C9A96E";
+                successText.style.display = 'block';
+                emailInput.value = '';
+                setTimeout(() => {
+                    successText.style.display = 'none';
+                    successText.style.color = '';
+                }, 6000);
+
+                const gmailBody = encodeURIComponent(`Hello Aurelia Resort Team,\n\nI am interested in your luxury resort.\nMy email: ${emailValue}\n\nPlease reach out to me.\n\nThank you!`);
+                window.open(`https://mail.google.com/mail/?view=cm&to=sainijiss726@gmail.com&su=Aurelia+Resort+%E2%80%94+Guest+Interest&body=${gmailBody}`, '_blank');
+            });
+        }
+
+        /* 7. Card 3D Perspective Tilt on Hover */
+        function apply3DTilt(element) {
+            if (isTouchDevice) return; // Disable tilt on mobile touch interfaces
+            
+            element.addEventListener('mousemove', (e) => {
+                const rect = element.getBoundingClientRect();
+                const x = e.clientX - rect.left; // x coordinate inside element
+                const y = e.clientY - rect.top;  // y coordinate inside element
+                
+                // Calculate rotation based on cursor hover coordinate relative to element center
+                const rotateX = ((y / rect.height) - 0.5) * -15; // tilt max 15 degrees
+                const rotateY = ((x / rect.width) - 0.5) * 15;
+                
+                element.style.setProperty('--rx', `${rotateX}deg`);
+                element.style.setProperty('--ry', `${rotateY}deg`);
+                element.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+            });
+
+            element.addEventListener('mouseleave', () => {
+                element.style.setProperty('--rx', '0deg');
+                element.style.setProperty('--ry', '0deg');
+                element.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+            });
+        }
+
+        // Connect 3D Tilt on rooms cards and why-us image frame
+        document.querySelectorAll('.room-card').forEach(apply3DTilt);
+        apply3DTilt(whyUsFrame);
+
+        /* 8. Intersection Observer for stats counters and scroll reveals */
+        const revealOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const scrollRevealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    scrollRevealObserver.unobserve(entry.target); // Reveal only once
+                }
+            });
+        }, revealOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            scrollRevealObserver.observe(el);
+        });
+
+        // Numerical Counters animation
+        const countersContainer = document.getElementById('countersContainer');
+        const counterNums = document.querySelectorAll('.counter-num');
+        let counterAnimated = false;
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            const [entry] = entries;
+            if (entry.isIntersecting && !counterAnimated) {
+                counterNums.forEach(num => {
+                    const target = parseInt(num.getAttribute('data-target'));
+                    let current = 0;
+                    const duration = 1800; // Total count animation duration
+                    const increment = target / (duration / 16); // 60fps refresh rate step size
+                    
+                    const updateCount = () => {
+                        current += increment;
+                        if (current < target) {
+                            num.innerText = Math.floor(current);
+                            requestAnimationFrame(updateCount);
+                        } else {
+                            num.innerText = target;
+                        }
+                    };
+                    updateCount();
+                });
+                counterAnimated = true;
+                counterObserver.unobserve(countersContainer);
+            }
+        }, { threshold: 0.3 });
+
+        counterObserver.observe(countersContainer);
+
+        /* 9. Lightbox Visual Gallery Engine */
+        const galleryImages = [
+            { src: 'assets/hero-bg.jpg', caption: 'Oasis Infinity Pool Facing Pristine Turquoise Beach' },
+            { src: 'assets/lobby.png', caption: 'Grand Classical Marble Entrance Lobby under Golden Chandeliers' },
+            { src: 'assets/bedroom.jpg', caption: 'Presidential Sanctuary Bedroom with Circular Glow Trim Mirror' },
+            { src: 'assets/Website Living room.png', caption: 'Royal Multi-Level Suite Living Lounge under Chandelier' },
+            { src: 'assets/Website Assets Roof Top.png', caption: 'Sunset Rooftop Deck with Warm LED Strip Accent Lights' },
+            { src: 'assets/facade.jpg', caption: 'Classic Palace Arch Facade Exterior Architecture View at Dusk' }
+        ];
+        
+        let activeLightboxIndex = 0;
+        const lightbox = document.getElementById('galleryLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+
+        function openLightbox(index) {
+            activeLightboxIndex = index;
+            const item = galleryImages[index];
+            lightboxImg.src = item.src;
+            lightboxCaption.innerText = item.caption;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Stop background scrolling
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function navigateLightbox(direction) {
+            activeLightboxIndex += direction;
+            if (activeLightboxIndex >= galleryImages.length) {
+                activeLightboxIndex = 0;
+            } else if (activeLightboxIndex < 0) {
+                activeLightboxIndex = galleryImages.length - 1;
+            }
+            const item = galleryImages[activeLightboxIndex];
+            
+            // Soft transition swap animation
+            lightboxImg.style.opacity = '0';
+            lightboxImg.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                lightboxImg.src = item.src;
+                lightboxCaption.innerText = item.caption;
+                lightboxImg.style.opacity = '1';
+                lightboxImg.style.transform = 'scale(1)';
+            }, 250);
+        }
+
+        // Close lightbox when clicking outside the content image
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        /* 10. Carousel Slider (Testimonials) */
+        const track = document.getElementById('testimonialTrack');
+        const slides = Array.from(track.children);
+        const prevBtn = document.getElementById('carouselPrev');
+        const nextBtn = document.getElementById('carouselNext');
+        const dotsNav = document.getElementById('carouselDots');
+        let currentSlideIndex = 0;
+        let slideTimer;
+
+        // Generate dot indicators dynamically
+        slides.forEach((slide, index) => {
+            const dot = document.createElement('button');
+            dot.classList.add('carousel-dot-btn');
+            if (index === 0) dot.classList.add('active');
+            dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+            dot.addEventListener('click', () => {
+                moveToSlide(index);
+                resetSlideTimer();
+            });
+            dotsNav.appendChild(dot);
+        });
+
+        const dots = Array.from(dotsNav.children);
+
+        function moveToSlide(index) {
+            track.style.transform = `translateX(-${index * 100}%)`;
+            dots[currentSlideIndex].classList.remove('active');
+            dots[index].classList.add('active');
+            currentSlideIndex = index;
+        }
+
+        function nextSlide() {
+            let targetIndex = currentSlideIndex + 1;
+            if (targetIndex >= slides.length) targetIndex = 0;
+            moveToSlide(targetIndex);
+        }
+
+        function prevSlide() {
+            let targetIndex = currentSlideIndex - 1;
+            if (targetIndex < 0) targetIndex = slides.length - 1;
+            moveToSlide(targetIndex);
+        }
+
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            resetSlideTimer();
+        });
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            resetSlideTimer();
+        });
+
+        // Auto-slider slide transitions
+        function startSlideTimer() {
+            slideTimer = setInterval(nextSlide, 5000);
+        }
+
+        function resetSlideTimer() {
+            clearInterval(slideTimer);
+            startSlideTimer();
+        }
+
+        startSlideTimer();
+
+        // Support touch swipe gestures on Testimonials slider
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        track.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        track.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipeGesture();
+        }, { passive: true });
+
+        function handleSwipeGesture() {
+            const swipeThreshold = 50;
+            if (touchStartX - touchEndX > swipeThreshold) {
+                nextSlide();
+                resetSlideTimer();
+            } else if (touchEndX - touchStartX > swipeThreshold) {
+                prevSlide();
+                resetSlideTimer();
+            }
+        }
+
+        /* 11. Button Ripple Effect Click handler */
+        document.querySelectorAll('.btn-ripple').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const x = e.clientX - e.target.getBoundingClientRect().left;
+                const y = e.clientY - e.target.getBoundingClientRect().top;
+                
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        /* =============================================
+           BOOKING PAYMENT MODAL — RAZORPAY INTEGRATION
+        ============================================= */
+
+        const bmRoomsData = {
+            presidential: {
+                title: "Presidential Suite",
+                price: 1250,
+                specs: "1200 sq ft  •  Ocean View  •  Sleeps 2",
+                desc: "The Presidential Suite is our flagship beachfront retreat, featuring a private infinity pool, a dedicated butler team, marble bathrooms, and smart home automation tailored to your preferences.",
+                image: "assets/bedroom.jpg",
+                inclusions: [
+                    "Private Infinity Pool",
+                    "24/7 Dedicated Butler",
+                    "Marble Bathroom Suite",
+                    "Smart Home Automation",
+                    "Airport Limousine Transfer",
+                    "Daily Breakfast Included",
+                    "Spa Credit ₹10,000",
+                    "Welcome Champagne"
+                ]
+            },
+            penthouse: {
+                title: "Grand Penthouse",
+                price: 2400,
+                specs: "1800 sq ft  •  360° Vista  •  Sleeps 4",
+                desc: "Perched on the highest floor, the Grand Penthouse offers a spectacular rooftop deck, private jacuzzi, wine cellar, and uninterrupted panoramic views of the entire coastline.",
+                image: "assets/Website Assets Roof Top.png",
+                inclusions: [
+                    "Exclusive Rooftop Deck",
+                    "Private Jacuzzi & Fire Pit",
+                    "Curated Wine Cellar",
+                    "Personal Sommelier",
+                    "Chef's Tasting Experience",
+                    "Helipad Access",
+                    "Concierge 24/7",
+                    "Sunset Cocktail Hour"
+                ]
+            },
+            beachvilla: {
+                title: "Royal Beach Villa",
+                price: 3800,
+                specs: "2500 sq ft  •  Private Beach  •  Sleeps 6",
+                desc: "The Royal Beach Villa is a standalone beachfront sanctuary with direct ocean access, a private boat dock, full-time personal chef, dedicated gym, and the ultimate in barefoot luxury.",
+                image: "assets/Website Assets Real State.png",
+                inclusions: [
+                    "Private Beach Access",
+                    "Personal Chef & Kitchen",
+                    "Private Boat Dock",
+                    "Dedicated Fitness Studio",
+                    "Yacht Excursion Access",
+                    "Infinity Pool & Cabanas",
+                    "Nanny & Butler Services",
+                    "Premium Bar Stocked"
+                ]
+            }
+        };
+
+        let bmSelectedRoom = 'presidential';
+        let bmGrandTotalUsd = 0;
+        let bmGrandTotalInr = 0;
+        let bmNights = 0;
+        let bmLastPaymentId = '';
+        let bmLastWhatsappUrl = '';
+
+        // Open modal and pre-select room
+        function openBookingModal(roomKey) {
+            bmSelectedRoom = roomKey || 'presidential';
+            const overlay = document.getElementById('bookingModalOverlay');
+            overlay.style.display = 'flex';
+            // Force repaint for animation
+            requestAnimationFrame(() => {
+                overlay.classList.add('active');
+            });
+            document.body.style.overflow = 'hidden';
+
+            // Set today as min date
+            const todayStr = new Date().toISOString().split('T')[0];
+            document.getElementById('bmCheckIn').min = todayStr;
+            document.getElementById('bmCheckOut').min = todayStr;
+            document.getElementById('bmCheckIn').value = '';
+            document.getElementById('bmCheckOut').value = '';
+
+            bmSelectRoom(bmSelectedRoom);
+            bmCalculateTotal();
+        }
+
+        function closeBookingModal() {
+            const overlay = document.getElementById('bookingModalOverlay');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+            // Hide success overlay too
+            const succ = document.getElementById('bmSuccessOverlay');
+            succ.classList.remove('visible');
+            succ.style.opacity = '0';
+        }
+
+        function handleOverlayClick(e) {
+            if (e.target === document.getElementById('bookingModalOverlay')) {
+                closeBookingModal();
+            }
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeBookingModal();
+        });
+
+        // Switch room tab in modal
+        function bmSelectRoom(key) {
+            if (!bmRoomsData[key]) return;
+            bmSelectedRoom = key;
+
+            // Tab highlight
+            document.querySelectorAll('.bm-tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`bm-tab-${key}`).classList.add('active');
+
+            const room = bmRoomsData[key];
+            document.getElementById('bmRoomImg').src = room.image;
+            document.getElementById('bmRoomTitle').innerText = room.title;
+            document.getElementById('bmRoomSpecs').innerText = room.specs;
+            document.getElementById('bmRoomDesc').innerText = room.desc;
+
+            // Inclusions
+            const grid = document.getElementById('bmInclusionsGrid');
+            grid.innerHTML = '';
+            room.inclusions.forEach(inc => {
+                const div = document.createElement('div');
+                div.className = 'bm-inclusion-item';
+                div.innerHTML = `
+                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>${inc}</span>
+                `;
+                grid.appendChild(div);
+            });
+
+            // Update rate and recalculate
+            document.getElementById('bmReceiptRate').innerText = `$${room.price.toLocaleString()} / Night`;
+            bmCalculateTotal();
+        }
+
+        // Price calculator
+        function bmCalculateTotal() {
+            const checkIn = document.getElementById('bmCheckIn').value;
+            const checkOut = document.getElementById('bmCheckOut').value;
+            const payBtn = document.getElementById('bmPayBtn');
+
+            if (!checkIn || !checkOut) {
+                document.getElementById('bmReceiptNights').innerText = 'Select dates';
+                document.getElementById('bmReceiptTax').innerText = '—';
+                document.getElementById('bmReceiptTotal').innerText = '—';
+                payBtn.disabled = true;
+                payBtn.innerText = '🔒 Select Dates to Unlock Payment';
+                return;
+            }
+
+            const inDate = new Date(checkIn);
+            const outDate = new Date(checkOut);
+
+            if (outDate <= inDate) {
+                document.getElementById('bmReceiptNights').innerText = 'Invalid Dates';
+                document.getElementById('bmReceiptTax').innerText = '—';
+                document.getElementById('bmReceiptTotal').innerText = '—';
+                payBtn.disabled = true;
+                payBtn.innerText = '⚠ Check-out must be after Check-in';
+                return;
+            }
+
+            bmNights = Math.ceil((outDate - inDate) / (1000 * 3600 * 24));
+            const roomPrice = bmRoomsData[bmSelectedRoom].price;
+            bmGrandTotalUsd = roomPrice * bmNights;
+            const taxUsd = Math.round(bmGrandTotalUsd * 0.12); // 12% GST
+            const totalWithTax = bmGrandTotalUsd + taxUsd;
+            bmGrandTotalInr = Math.round(totalWithTax * 85); // USD → INR
+
+            document.getElementById('bmReceiptNights').innerText = `${bmNights} Night${bmNights > 1 ? 's' : ''}`;
+            document.getElementById('bmReceiptTax').innerText = `$${taxUsd.toLocaleString()} (12% GST)`;
+            document.getElementById('bmReceiptTotal').innerText = `₹${bmGrandTotalInr.toLocaleString()}`;
+
+            payBtn.disabled = false;
+            payBtn.innerText = `🔒 Pay ₹${bmGrandTotalInr.toLocaleString()} via Razorpay`;
+        }
+
+        // Payment Handler — opens custom payment gateway
+        function bmHandlePayment(event) {
+            event.preventDefault();
+
+            const name    = document.getElementById('bmName').value.trim();
+            const email   = document.getElementById('bmEmail').value.trim();
+            const phone   = document.getElementById('bmPhone').value.trim();
+            const checkIn = document.getElementById('bmCheckIn').value;
+            const checkOut= document.getElementById('bmCheckOut').value;
+            const guests  = document.getElementById('bmGuests').value;
+            const roomTitle = bmRoomsData[bmSelectedRoom].title;
+
+            if (!name || !email || !phone || !checkIn || !checkOut) {
+                alert('Please fill in all required fields before proceeding to payment.');
+                return;
+            }
+
+            // Store booking details for WhatsApp message later
+            pgBookingData = { name, email, phone, checkIn, checkOut, guests, roomTitle };
+
+            // Populate gateway left panel
+            document.getElementById('pgAmount').innerText = `₹${bmGrandTotalInr.toLocaleString()}`;
+            document.getElementById('pgSuite').innerText  = roomTitle;
+            document.getElementById('pgNights').innerText = `${bmNights} Night${bmNights > 1 ? 's' : ''}`;
+            document.getElementById('pgCheckin').innerText  = checkIn;
+            document.getElementById('pgCheckout').innerText = checkOut;
+            document.getElementById('pgGuest').innerText   = name;
+            document.getElementById('pgPayActionBtn').innerText = `🔒 Pay ₹${bmGrandTotalInr.toLocaleString()}`;
+
+            // Generate QR code for UPI
+            const upiId  = 'aurelia@razorpay';
+            const upiStr = `upi://pay?pa=${upiId}&pn=AureliaResort&am=${bmGrandTotalInr}&cu=INR&tn=LuxuryStay`;
+            document.getElementById('pgQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiStr)}&bgcolor=ffffff&color=1a2035&margin=8`;
+
+            // Generate EMI rows
+            const emiGrid = document.getElementById('pgEmiGrid');
+            emiGrid.innerHTML = '';
+            [[3,'HDFC',0],[6,'ICICI',12],[9,'Axis',14],[12,'SBI',15],[18,'Kotak',16],[24,'HDFC',0]].forEach(([m,bank,rate]) => {
+                const monthly = Math.round(bmGrandTotalInr / m * (1 + rate/1200));
+                const row = document.createElement('div');
+                row.className = 'pg-emi-row';
+                row.onclick = () => pgPayNow(`${m}-month EMI (${bank})`);
+                row.innerHTML = `
+                    <div><div class="pg-emi-months">${m} Months</div><div class="pg-emi-bank">${bank} Bank</div></div>
+                    <div><div class="pg-emi-amount">₹${monthly.toLocaleString()}/mo</div><div class="pg-emi-rate">${rate === 0 ? '0% Interest' : rate+'% p.a.'}</div></div>
+                `;
+                emiGrid.appendChild(row);
+            });
+
+            // Reset state
+            document.getElementById('pgProcessing').classList.remove('active');
+            document.getElementById('pgSuccessScreen').classList.remove('active');
+            document.getElementById('pgPayAction').style.display = '';
+            pgTab('upi');
+            pgSelectedBank = '';
+
+            // Open gateway overlay
+            const overlay = document.getElementById('pgOverlay');
+            overlay.style.display = 'flex';
+            requestAnimationFrame(() => overlay.classList.add('active'));
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Gateway state
+        let pgActiveTab = 'upi';
+        let pgSelectedBank = '';
+        let pgBookingData = {};
+        let pgFinalTxnId = '';
+        let pgFinalWaUrl = '';
+
+        function closePg() {
+            const overlay = document.getElementById('pgOverlay');
+            overlay.classList.remove('active');
+            setTimeout(() => { overlay.style.display = 'none'; }, 350);
+            document.body.style.overflow = 'hidden'; // keep booking modal scroll locked
+        }
+
+        function pgTab(tab) {
+            pgActiveTab = tab;
+            document.querySelectorAll('.pg-method-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.pg-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(`tab-${tab}`).classList.add('active');
+            document.getElementById(`panel-${tab}`).classList.add('active');
+        }
+
+        function pgSelectBank(el, bank) {
+            document.querySelectorAll('.pg-bank-btn').forEach(b => b.classList.remove('selected'));
+            el.classList.add('selected');
+            pgSelectedBank = bank;
+        }
+
+        function pgPayNow(methodOverride) {
+            const method = methodOverride || pgActiveTab;
+
+            // Validate card fields if cards tab
+            if (pgActiveTab === 'cards' && !methodOverride) {
+                const num  = (document.getElementById('pgCardNum').value  || '').replace(/\s/g,'');
+                const name = document.getElementById('pgCardName').value.trim();
+                const exp  = document.getElementById('pgExpiry').value.trim();
+                const cvv  = document.getElementById('pgCvv').value.trim();
+                if (num.length < 16 || !name || exp.length < 4 || cvv.length < 3) {
+                    alert('Please fill in all card details correctly.');
+                    return;
+                }
+            }
+
+            // Validate net banking
+            if (pgActiveTab === 'netbanking' && !methodOverride && !pgSelectedBank) {
+                alert('Please select a bank to proceed.');
+                return;
+            }
+
+            // Validate UPI ID if entered (optional)
+            if (pgActiveTab === 'upi' && !methodOverride) {
+                const upiId = document.getElementById('pgUpiId').value.trim();
+                if (upiId && !upiId.includes('@')) {
+                    alert('Please enter a valid UPI ID (e.g., name@upi)');
+                    return;
+                }
+            }
+
+            // Show processing
+            document.getElementById('pgPayAction').style.display = 'none';
+            const proc = document.getElementById('pgProcessing');
+            proc.classList.add('active');
+
+            const steps = [
+                'Authenticating payment request…',
+                'Connecting to ' + (method.includes('Bank') || pgSelectedBank ? (pgSelectedBank || 'Bank') + ' Net Banking…' : method + '…'),
+                'Processing transaction…',
+                'Verifying with bank…',
+                'Finalising payment…'
+            ];
+            let stepIdx = 0;
+            const stepInt = setInterval(() => {
+                if (stepIdx < steps.length) {
+                    document.getElementById('pgProcessingSub').innerText = steps[stepIdx++];
+                } else {
+                    clearInterval(stepInt);
+                }
+            }, 600);
+
+            // After 3.2s — show success
+            setTimeout(() => {
+                clearInterval(stepInt);
+                proc.classList.remove('active');
+
+                const txnId = 'RZP' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).substr(2,5).toUpperCase();
+                pgFinalTxnId = txnId;
+
+                document.getElementById('pgTxnId').innerText    = txnId;
+                document.getElementById('pgSuccessAmt').innerText = `₹${bmGrandTotalInr.toLocaleString()}`;
+
+                // Build WhatsApp message
+                const d = pgBookingData;
+                const waMsg =
+`Hello Aurelia Resort! 🌟
+
+✅ *Booking Payment Confirmed*
+
+🏰 *Suite:* ${d.roomTitle}
+👤 *Guest:* ${d.name}
+📧 *Email:* ${d.email}
+📱 *Phone:* ${d.phone}
+📅 *Check-In:* ${d.checkIn}
+📅 *Check-Out:* ${d.checkOut}
+👥 *Guests:* ${d.guests}
+⏳ *Nights:* ${bmNights}
+
+💳 *Payment Method:* ${method}
+🧾 *Transaction ID:* ${txnId}
+💵 *Amount Paid:* ₹${bmGrandTotalInr.toLocaleString()}
+
+Please send me the booking confirmation voucher. Thank you!`;
+                pgFinalWaUrl = `https://wa.me/919667212577?text=${encodeURIComponent(waMsg)}`;
+
+                // Show success screen
+                const succ = document.getElementById('pgSuccessScreen');
+                succ.classList.add('active');
+
+                // Also update the booking modal success (behind)
+                bmLastPaymentId  = txnId;
+                bmLastWhatsappUrl = pgFinalWaUrl;
+                bmShowSuccess(d.name, d.roomTitle, txnId, d.checkIn, d.checkOut);
+
+            }, 3200);
+        }
+
+        function pgOpenWhatsApp() {
+            if (pgFinalWaUrl) window.open(pgFinalWaUrl, '_blank');
+        }
+
+        function pgDone() {
+            closePg();
+            // Close booking modal too
+            setTimeout(() => closeBmSuccess(), 300);
+        }
+
+        // Build WhatsApp URL for booking modal success flow
+        function bmBuildWhatsAppUrl(name, email, phone, checkIn, checkOut, guests, roomTitle, paymentId) {
+            const msg =
+`Hello Aurelia Resort! 🌟
+
+✅ *Booking Payment Confirmed*
+
+🏰 *Suite:* ${roomTitle}
+👤 *Guest:* ${name}
+📅 *Check-In:* ${checkIn}
+📅 *Check-Out:* ${checkOut}
+👥 *Guests:* ${guests}
+⏳ *Nights:* ${bmNights}
+
+🧾 *Transaction ID:* ${paymentId}
+💵 *Amount Paid:* ₹${bmGrandTotalInr.toLocaleString()}
+
+Please send me the booking confirmation voucher. Thank you!`;
+            bmLastWhatsappUrl = `https://wa.me/919667212577?text=${encodeURIComponent(msg)}`;
+        }
+
+        // Show success overlay inside booking modal
+        function bmShowSuccess(name, roomTitle, paymentId, checkIn, checkOut) {
+            const overlay = document.getElementById('bmSuccessOverlay');
+            if (!overlay) return;
+            overlay.classList.add('visible');
+            requestAnimationFrame(() => { overlay.style.opacity = '1'; });
+            document.getElementById('bmSuccessDesc').innerHTML =
+                `<strong>${name}</strong>, your <strong>${roomTitle}</strong> is reserved!<br><br>` +
+                `📅 ${checkIn} → ${checkOut} &nbsp;|&nbsp; ₹${bmGrandTotalInr.toLocaleString()} paid<br>` +
+                `🧾 Transaction ID: <code style="color:#D4AF37;font-size:0.82em;">${paymentId}</code><br><br>` +
+                `Tap below to send your booking confirmation on WhatsApp.`;
+        }
+
+        function bmOpenWhatsApp() {
+            if (bmLastWhatsappUrl) window.open(bmLastWhatsappUrl, '_blank');
+        }
+
+        function closeBmSuccess() {
+            const overlay = document.getElementById('bmSuccessOverlay');
+            if (overlay) {
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    overlay.classList.remove('visible');
+                    const form = document.getElementById('bmCheckoutForm');
+                    if (form) form.reset();
+                    bmCalculateTotal();
+                }, 400);
+            }
+            closeBookingModal();
+        }
+    </script>
+</body>
+</html>
+
+            
